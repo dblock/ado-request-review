@@ -1,3 +1,5 @@
+<img src="assets/logo.png" alt="Re-Request Review logo: a blue arrow circling a green check mark" width="160">
+
 # ado-rerequest-review
 
 [![Test](https://github.com/dblock/ado-rerequest-review/actions/workflows/test.yml/badge.svg)](https://github.com/dblock/ado-rerequest-review/actions/workflows/test.yml) [![Lint](https://github.com/dblock/ado-rerequest-review/actions/workflows/lint.yml/badge.svg)](https://github.com/dblock/ado-rerequest-review/actions/workflows/lint.yml) [![Package](https://github.com/dblock/ado-rerequest-review/actions/workflows/package.yml/badge.svg)](https://github.com/dblock/ado-rerequest-review/actions/workflows/package.yml) [![Coverage Status](https://coveralls.io/repos/github/dblock/ado-rerequest-review/badge.svg?branch=master)](https://coveralls.io/github/dblock/ado-rerequest-review?branch=master)

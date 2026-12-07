@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Re-Request Review logo">
+  <!-- White tile with a light border. -->
+  <rect x="1" y="1" width="126" height="126" rx="28" fill="#ffffff" stroke="#d5d9de" stroke-width="2"/>
+  <!-- Ring: a clockwise arc that ends at the top. -->
+  <path d="M91.3 54.1A29 29 0 1 1 64 35" fill="none" stroke="#0b5cad" stroke-width="8"/>
+  <!-- Arrowhead pointing right. -->
+  <path d="M79.2 35L64 23.4V46.6Z" fill="#0b5cad" stroke="#0b5cad" stroke-width="2.8" stroke-linejoin="round"/>
+  <!-- Check mark. -->
+  <path d="M52.2 64.7L60.3 72.9L75.8 55.9" fill="none" stroke="#1f8a4c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

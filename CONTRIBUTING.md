@@ -20,6 +20,7 @@ npm run test:package
 - `npm run test:coverage` runs the unit and package tests with line and branch coverage and writes `coverage/lcov.info`. Aim for coverage close to 100% of `src/` and `scripts/`, and add behavior tests for uncovered paths instead of excluding code. `src/reviewers.js` is the one known gap: it is the browser entry point and only connects the SDK to `src/main.js`.
 - `npm run lint` checks JavaScript, YAML, and Markdown. Markdown paragraphs stay on one line, headings use title case, and spelling is checked against `.spellcheck.txt`. Add a word there only when it is correct.
 - `npm run build` bundles the tab into `dist/`.
+- `npm run logo` renders `assets/logo.png` from `assets/logo.svg`. Run it after editing the SVG and commit both files.
 - `npm run package` builds `out/dblock.rerequest-review-<version>.vsix`.
 - `npm run test:package` builds an archive in a temporary directory and checks its contents. Set `PACKAGE_ARCHIVE` to check an existing archive instead. An empty value means unset.
 

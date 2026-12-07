@@ -47,6 +47,15 @@ The tab builds its elements with `textContent`, never with markup from Azure Dev
 - `src/rerequest.js` resets votes and then posts the comment.
 - `src/app.js` renders the tab and handles the buttons.
 - `scripts/build.js` bundles the entry point into `dist/` with esbuild, and `scripts/package.js` builds the `.vsix` archive with `tfx-cli`.
+- `assets/` holds the logo. See [Logo](#logo).
+
+## Logo
+
+The logo is a blue arrow circling a green check mark on a white tile: an approval that is asked for again. The colors are close to the ones Azure DevOps uses for links and approvals.
+
+- `assets/logo.svg` is the editable source. It is original artwork for this project, drawn by hand as SVG paths, under the project's MIT license.
+- `assets/logo.png` is the same drawing at 256 pixels. README shows it, and `vss-extension.json` names it as the extension icon, because Azure DevOps needs a PNG.
+- `scripts/render-logo.js` renders the PNG with `@resvg/resvg-js`, so no tool outside npm is needed. Run `npm run logo` after changing the SVG.
 
 ## Dependencies
 

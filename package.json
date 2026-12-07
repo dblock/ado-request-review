@@ -13,6 +13,7 @@
     "test:coverage": "c8 --all --include=\"src/**/*.js\" --include=\"scripts/**/*.js\" --reporter=text --reporter=lcov node --test \"test/*.test.js\" \"test/package/*.test.js\"",
     "lint": "eslint . && eslint --config eslint.config-markdown.js \"**/*.md\"",
     "package": "node scripts/package.js",
+    "logo": "node scripts/render-logo.js",
     "test:package": "node --test \"test/package/*.test.js\""
   },
   "dependencies": {
@@ -23,6 +24,7 @@
     "@cspell/dict-software-terms": "5.4.11",
     "@eslint/js": "10.0.1",
     "@eslint/markdown": "9.0.0",
+    "@resvg/resvg-js": "2.6.2",
     "c8": "12.0.0",
     "esbuild": "0.28.2",
     "eslint": "10.16.0",
