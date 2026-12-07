@@ -15,6 +15,12 @@ test("the extension requests only the scope it needs", () => {
   assert.deepEqual(manifest.scopes, ["vso.code_write"]);
 });
 
+test("the extension icon is the rendered logo", () => {
+  assert.deepEqual(manifest.icons, { default: "assets/logo.png" });
+  assert.ok(existsSync(path.join(root, "assets", "logo.png")));
+  assert.ok(existsSync(path.join(root, "assets", "logo.svg")));
+});
+
 test("the Reviewers tab targets pull request tabs and points at a built page", () => {
   const [tab, ...others] = manifest.contributions;
   assert.deepEqual(others, []);

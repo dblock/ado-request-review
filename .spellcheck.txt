@@ -1,5 +1,6 @@
 dblock
 esbuild
 rerequest
+SVG
 tfx
 vsix

@@ -6,7 +6,8 @@ Read [CONTRIBUTING](CONTRIBUTING.md) and [DESIGN](DESIGN.md) before changing any
 
 - `vss-extension.json` is the extension manifest.
 - `src/` is the tab that runs in the browser. `scripts/` builds and packages it.
-- `test/*.test.js` are unit tests, one file per module, and and `test/package/` checks the built `.vsix` archive.
+- `assets/logo.svg` is the logo source. `assets/logo.png` is rendered from it with `npm run logo` and is the extension icon. Change the SVG, never the PNG.
+- `test/*.test.js` are unit tests, one file per module, and `test/package/` checks the built `.vsix` archive.
 
 ## Rules to Keep
 

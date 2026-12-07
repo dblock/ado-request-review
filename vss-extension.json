@@ -6,6 +6,7 @@
   "name": "Re-Request Review",
   "description": "Adds a Reviewers tab to pull requests for re-requesting a review.",
   "public": false,
+  "icons": { "default": "assets/logo.png" },
   "categories": ["Azure Repos"],
   "tags": ["pull request", "code review", "reviewers"],
   "targets": [{ "id": "Microsoft.VisualStudio.Services" }],
