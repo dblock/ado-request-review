@@ -17,7 +17,7 @@ Re-requesting a review does two things.
 
 Asking several reviewers at once makes one reset call and one comment. If the reset fails, no comment is posted. If the comment fails, the error says that the votes were already reset. The tab reloads the reviewers after every attempt, so it shows what Azure DevOps has.
 
-Only individuals who have voted can be asked again. Teams and groups are listed but cannot be asked again, and nothing can be re-requested on a completed or abandoned pull request.
+Only individuals who have voted can be asked again. Teams and groups are listed but cannot be asked again, and nothing can be re-requested on a completed or abandoned pull request. [README](README.md) describes this for users, with the limitations.
 
 ## Finding the Pull Request
 
