@@ -4,24 +4,44 @@
 
 An Azure DevOps extension that adds a Reviewers tab to pull requests for re-requesting a review, like the re-request button next to a reviewer on GitHub.
 
+Re-requesting a review resets the reviewer's vote and posts one comment that mentions them.
+
+```text
+@Ana Ruiz Please review this pull request again.
+```
+
 ## Installation
 
-The extension is not published to the Visual Studio Marketplace yet. Build the `.vsix` archive from source as described in [CONTRIBUTING](CONTRIBUTING.md), then upload it to your own Marketplace publisher and share it with your Azure DevOps organization.
+Install [Re-Request Review](https://marketplace.visualstudio.com/items?itemName=dblock.rerequest-review) from the Visual Studio Marketplace into your Azure DevOps organization. Only an organization owner or a project collection administrator can install extensions. Anyone else can request the installation from the same page.
+
+The extension asks for the Code (read and write) permission. It uses it to read the reviewers, reset votes, and post the comment.
+
+It works with Azure DevOps Services. Azure DevOps Server is not supported.
 
 ## Usage
 
 Open a pull request and select the Reviewers tab. It lists every reviewer with their vote.
 
 - Select **Re-request review** next to a reviewer to ask that person again.
-- Select **Re-request from all who voted** to ask everyone who voted in one step.
+- Select **Re-request from all who voted** to ask everyone who voted. They are mentioned together in one comment.
 
-Re-requesting a review resets the reviewer's vote to no vote and posts one resolved comment that mentions them, so Azure DevOps notifies them.
+The reviewer's vote goes back to no vote, and Azure DevOps notifies them about the mention. The comment is created resolved, so it does not block a pull request that requires all comments to be resolved.
 
-```text
-@Ana Ruiz Please review this pull request again.
-```
+A review can be re-requested only from a person who has voted, and only while the pull request is active. Each other row says why it has no button.
 
-A review can only be re-requested from a person who has voted, on an active pull request. Reviewers who have not voted are already asked, and teams and groups are listed but cannot be asked again. You need the Contribute to pull requests permission on the repository.
+| Row Says | Meaning |
+| --- | --- |
+| Review already requested. | The reviewer has not voted yet. |
+| Teams and groups cannot be asked again. | The reviewer is a team or a group. |
+| The pull request is completed. | The pull request is no longer active. An abandoned one says abandoned instead. |
+
+## Limitations
+
+- You need the Contribute to pull requests permission on the repository. Without it, the tab shows the error from Azure DevOps.
+- The vote reset and the comment are made in your name.
+- Azure DevOps sends the notification. The reviewer's own notification settings decide whether they get an email.
+- The button is on its own tab because Azure DevOps does not let extensions add to the reviewers list on the Overview tab.
+- If the comment fails after the vote was reset, the tab says so. Mention the reviewer yourself, because the button is gone once the vote is reset.
 
 ## Contributing
 
