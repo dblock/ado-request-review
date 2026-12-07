@@ -6,13 +6,14 @@ Read [CONTRIBUTING](CONTRIBUTING.md) and [DESIGN](DESIGN.md) before changing any
 
 - `vss-extension.json` is the extension manifest.
 - `src/` is the tab that runs in the browser. `scripts/` builds and packages it.
-- `test/*.test.js` are unit tests, and `test/package/` checks the built `.vsix` archive.
+- `test/*.test.js` are unit tests, one file per module, and and `test/package/` checks the built `.vsix` archive.
 
 ## Rules to Keep
 
 - Request only the `vso.code_write` scope. A new scope makes every organization approve the extension again.
 - Keep `azure-devops-extension-sdk` the only runtime dependency, and call REST endpoints with `fetch`.
 - Keep `src/reviewers.js` a thin entry point. Logic takes the SDK, the document, and `fetch` as arguments so tests can pass fakes.
+- Render text from Azure DevOps with `textContent`, never as markup.
 - Do not load scripts, styles, or fonts from other hosts. Everything the tab needs is bundled into `dist/`.
 - Keep the version in `package.json`, `package-lock.json`, and `vss-extension.json` the same.
 - Use the documented Azure DevOps REST API only, with an explicit `api-version`.

@@ -6,7 +6,7 @@ import { build as bundle } from "esbuild";
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 
 /**
- * Bundles the Reviewers tab into one script and copies its page beside it.
+ * Bundles the Reviewers tab into one script and copies its page and styles beside it.
  *
  * @param {object} [options]
  * @param {string} [options.outdir] The output directory, `dist` in the project by default.
@@ -24,7 +24,9 @@ export async function build({ outdir = path.join(root, "dist") } = {}) {
     minify: true,
     logLevel: "silent",
   });
-  await copyFile(path.join(root, "src", "reviewers.html"), path.join(outdir, "reviewers.html"));
+  for (const name of ["reviewers.html", "reviewers.css"]) {
+    await copyFile(path.join(root, "src", name), path.join(outdir, name));
+  }
   return outdir;
 }
 

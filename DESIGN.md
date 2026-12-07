@@ -13,9 +13,19 @@ Azure DevOps offers extensions two places on the pull request page: a tab (`ms.v
 Re-requesting a review does two things.
 
 1. It resets the reviewer's vote with `PATCH /_apis/git/repositories/{repository}/pullRequests/{pullRequest}/reviewers` and a body that lists reviewer IDs. Azure DevOps allows this for any identity with the Contribute to pull requests permission and records it in the pull request as a vote reset.
-2. It posts one comment on the pull request that mentions the reviewers, so Azure DevOps notifies them the way it notifies anyone who is mentioned.
+2. It posts one comment on the pull request that mentions the reviewers as `@<identity ID>`, so Azure DevOps notifies them the way it notifies anyone who is mentioned. The comment's thread is created closed, so it does not count as an unresolved comment under a comment resolution policy.
+
+Asking several reviewers at once makes one reset call and one comment. If the reset fails, no comment is posted. If the comment fails, the error says that the votes were already reset. The tab reloads the reviewers after every attempt, so it shows what Azure DevOps has.
 
 Only individuals who have voted can be asked again. Teams and groups are listed but cannot be asked again, and nothing can be re-requested on a completed or abandoned pull request.
+
+## Finding the Pull Request
+
+The host passes `pullRequestId` and `repositoryId` in the tab's configuration, and the project comes from the web context. Anything missing is read from the host page's route through the host navigation service. The Git API address comes from the location service, with `https://dev.azure.com/<organization>` as the fallback.
+
+## Display
+
+The tab builds its elements with `textContent`, never with markup from Azure DevOps. Reviewers are shown with initials instead of profile images, because image requests from the extension's frame depend on third-party cookies. Colors come from the theme variables that the SDK applies, with fallbacks.
 
 ## Non-Goals
 
@@ -30,9 +40,14 @@ Only individuals who have voted can be asked again. Teams and groups are listed 
 
 - `vss-extension.json` is the extension manifest. It requests only the `vso.code_write` scope.
 - `src/reviewers.html` and `src/reviewers.js` are the tab's page and its entry point. The entry point only connects the SDK and the document to `src/main.js`.
-- `src/main.js` and the modules it uses take the SDK, the document, and `fetch` as arguments, so `node --test` covers them with fakes and no browser.
+- `src/main.js` connects the modules below. They take the SDK, the document, and `fetch` as arguments, so `node --test` covers them with fakes and no browser.
+- `src/context.js` finds the pull request and the API address.
+- `src/client.js` makes the three REST calls and turns failures into messages.
+- `src/reviewers-model.js` decides who can be asked again and describes votes.
+- `src/rerequest.js` resets votes and then posts the comment.
+- `src/app.js` renders the tab and handles the buttons.
 - `scripts/build.js` bundles the entry point into `dist/` with esbuild, and `scripts/package.js` builds the `.vsix` archive with `tfx-cli`.
 
 ## Dependencies
 
-The only runtime dependency is `azure-devops-extension-sdk`, for the host handshake, the access token, and the theme. REST calls use `fetch` directly instead of `azure-devops-extension-api`, because the extension makes few calls and the client library would be most of the bundle.
+The only runtime dependency is `azure-devops-extension-sdk`, for the host handshake, the access token, and the theme. REST calls use `fetch` directly instead of `azure-devops-extension-api`, because the extension makes few calls and the client library would be most of the bundle. Tests use `happy-dom` for a real DOM. It was chosen over `jsdom` because it supports the oldest Node this project develops on.

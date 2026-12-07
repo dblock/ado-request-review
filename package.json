@@ -33,6 +33,7 @@
     "eslint-plugin-prose-spellcheck": "0.2.0",
     "eslint-plugin-yml": "3.10.1",
     "globals": "17.15.0",
+    "happy-dom": "21.0.4",
     "tfx-cli": "0.24.2",
     "yauzl": "3.4.0"
   },
