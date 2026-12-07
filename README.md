@@ -10,7 +10,18 @@ The extension is not published to the Visual Studio Marketplace yet. Build the `
 
 ## Usage
 
-Re-requesting a review is not implemented yet. The extension currently adds an empty Reviewers tab to pull requests.
+Open a pull request and select the Reviewers tab. It lists every reviewer with their vote.
+
+- Select **Re-request review** next to a reviewer to ask that person again.
+- Select **Re-request from all who voted** to ask everyone who voted in one step.
+
+Re-requesting a review resets the reviewer's vote to no vote and posts one resolved comment that mentions them, so Azure DevOps notifies them.
+
+```text
+@Ana Ruiz Please review this pull request again.
+```
+
+A review can only be re-requested from a person who has voted, on an active pull request. Reviewers who have not voted are already asked, and teams and groups are listed but cannot be asked again. You need the Contribute to pull requests permission on the repository.
 
 ## Contributing
 

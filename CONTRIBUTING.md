@@ -25,7 +25,7 @@ npm run test:package
 
 ## Tests
 
-Unit tests live in `test/*.test.js`. They pass fakes for the SDK, the document, and `fetch`, so they need no browser and no Azure DevOps organization. The package test lives in `test/package/` and reads the real `.vsix` archive. Use `example.com` addresses in fixtures.
+Unit tests live in `test/*.test.js`. They pass a fake SDK and a fake `fetch`, and use a `happy-dom` document, so they need no browser and no Azure DevOps organization. The package test lives in `test/package/` and reads the real `.vsix` archive. Use `example.com` addresses in fixtures.
 
 ## Pull Requests
 

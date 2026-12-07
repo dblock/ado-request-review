@@ -41,7 +41,7 @@ test("the packaged extension contains the manifest, the tab, and its documentati
   assert.equal(path.basename(archive), `dblock.rerequest-review-${version}.vsix`);
 
   const files = await readArchive(archive);
-  for (const name of ["extension.vsixmanifest", "extension.vsomanifest", "dist/reviewers.html", "dist/reviewers.js", "README.md", "LICENSE"]) {
+  for (const name of ["extension.vsixmanifest", "extension.vsomanifest", "dist/reviewers.html", "dist/reviewers.css", "dist/reviewers.js", "README.md", "LICENSE"]) {
     assert.ok(files.has(name), `${name} is missing from the archive.`);
   }
   assert.deepEqual([...files.keys()].filter((name) => /^(src|test|scripts|node_modules)\//.test(name)), []);

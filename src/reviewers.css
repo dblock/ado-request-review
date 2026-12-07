@@ -1,0 +1,136 @@
+body {
+  margin: 0;
+  padding: 16px 24px;
+  background: var(--background-color, #ffffff);
+  color: var(--text-primary-color, #1f2328);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+}
+
+.introduction,
+.reason,
+.empty,
+.vote.neutral {
+  color: var(--text-secondary-color, #59636e);
+}
+
+.introduction {
+  margin: 0 0 8px;
+}
+
+.message {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+
+.message.error {
+  background: var(--status-error-background, #fde7e9);
+  color: var(--status-error-text, #a4262c);
+}
+
+.message.notice {
+  background: var(--status-success-background, #dff6dd);
+  color: var(--status-success-text, #0b6a0b);
+}
+
+.reviewers {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--component-grid-cell-bottom-border-color, #d5d9de);
+}
+
+.reviewer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--component-grid-cell-bottom-border-color, #d5d9de);
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #59636e;
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.avatar.success {
+  background: #1f6f43;
+}
+
+.avatar.warning {
+  background: #8a5a00;
+}
+
+.avatar.error {
+  background: #a4262c;
+}
+
+.identity {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.name {
+  font-weight: 600;
+}
+
+.vote,
+.reason {
+  font-size: 13px;
+}
+
+.vote.success {
+  color: var(--status-success-text, #1f6f43);
+}
+
+.vote.warning {
+  color: var(--status-warning-text, #8a5a00);
+}
+
+.vote.error {
+  color: var(--status-error-text, #a4262c);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 16px;
+}
+
+.button {
+  min-height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--component-grid-cell-bottom-border-color, #8c959f);
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.button.primary {
+  border-color: transparent;
+  background: var(--communication-background, #0b5cad);
+  color: var(--text-on-communication-background, #ffffff);
+  font-weight: 600;
+}
+
+.button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--focus-border-color, #0b5cad);
+  outline-offset: 2px;
+}

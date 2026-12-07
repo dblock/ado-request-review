@@ -18,14 +18,16 @@ test("build writes a self-contained script and its page", async (t) => {
 
   const script = await readFile(path.join(outdir, "reviewers.js"), "utf8");
   assert.doesNotMatch(script, /\bimport\s*[{*"']|\brequire\(/);
-  assert.match(script, /Re-requesting reviews is not implemented yet\./);
+  assert.match(script, /Re-request review/);
   const page = await readFile(path.join(outdir, "reviewers.html"), "utf8");
   assert.match(page, /<script src="reviewers\.js"><\/script>/);
+  assert.match(page, /<link rel="stylesheet" href="reviewers\.css">/);
+  assert.match(await readFile(path.join(outdir, "reviewers.css"), "utf8"), /\.reviewer \{/);
 });
 
 test("the build command writes dist and says so", async () => {
   const { stdout } = await run(process.execPath, ["scripts/build.js"], { cwd: root });
 
   assert.equal(stdout, "Built dist.\n");
-  assert.match(await readFile(path.join(root, "dist", "reviewers.js"), "utf8"), /not implemented yet\./);
+  assert.match(await readFile(path.join(root, "dist", "reviewers.js"), "utf8"), /Re-request review/);
 });
