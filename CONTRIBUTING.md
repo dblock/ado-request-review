@@ -1,0 +1,42 @@
+# Contributing
+
+## Setup and Validation
+
+You need Node 22.13 or later, or 24 or later, and npm. Fork the repository, clone your fork, and install dependencies.
+
+```sh
+npm ci
+```
+
+Run these before every commit and push.
+
+```sh
+npm test
+npm run lint
+npm run test:package
+```
+
+- `npm test` runs the unit tests with `node --test`.
+- `npm run test:coverage` runs the unit and package tests with line and branch coverage and writes `coverage/lcov.info`. Aim for coverage close to 100% of `src/` and `scripts/`, and add behavior tests for uncovered paths instead of excluding code. `src/reviewers.js` is the one known gap: it is the browser entry point and only connects the SDK to `src/main.js`.
+- `npm run lint` checks JavaScript, YAML, and Markdown. Markdown paragraphs stay on one line, headings use title case, and spelling is checked against `.spellcheck.txt`. Add a word there only when it is correct.
+- `npm run build` bundles the tab into `dist/`.
+- `npm run package` builds `out/dblock.rerequest-review-<version>.vsix`.
+- `npm run test:package` builds an archive in a temporary directory and checks its contents. Set `PACKAGE_ARCHIVE` to check an existing archive instead. An empty value means unset.
+
+## Tests
+
+Unit tests live in `test/*.test.js`. They pass fakes for the SDK, the document, and `fetch`, so they need no browser and no Azure DevOps organization. The package test lives in `test/package/` and reads the real `.vsix` archive. Use `example.com` addresses in fixtures.
+
+## Pull Requests
+
+- Work on a topic branch named `<username>/<topic>`, and open a pull request against `master`. Nothing is pushed to `master` directly.
+- Keep each pull request small and focused, with one commit of its own. Stack dependent pull requests, each one based on the branch below it.
+- Pull requests are merged by rebasing. Squash merges and merge commits are disabled.
+- Update a pushed branch only with `git push --force-with-lease`, and never rewrite another contributor's branch.
+- Update README, DESIGN, and the other documents when behavior changes.
+- Add a line to [CHANGELOG](CHANGELOG.md) above `Your contribution here.` for features, improvements, and fixes, in the form `- [#123](https://github.com/dblock/ado-rerequest-review/pull/123): Description - [@username](https://github.com/username).`
+- Keep the version in `package.json` and `vss-extension.json` the same. See [RELEASING](RELEASING.md) for releases.
+
+## Continuous Integration
+
+The Test, Lint, and Package workflows run on every pull request. Test runs on the oldest supported Node and the current one, and reports coverage to Coveralls. Package validates a fresh archive, an empty `PACKAGE_ARCHIVE`, and a retained archive, then uploads it. Workflow, job, and step names use title case.

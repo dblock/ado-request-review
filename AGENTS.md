@@ -1,0 +1,37 @@
+# Working on ado-rerequest-review
+
+Read [CONTRIBUTING](CONTRIBUTING.md) and [DESIGN](DESIGN.md) before changing anything. This is an Azure DevOps extension that adds a Reviewers tab to pull requests for re-requesting a review. The non-goals are listed in DESIGN.
+
+## Where Things Are
+
+- `vss-extension.json` is the extension manifest.
+- `src/` is the tab that runs in the browser. `scripts/` builds and packages it.
+- `test/*.test.js` are unit tests, and `test/package/` checks the built `.vsix` archive.
+
+## Rules to Keep
+
+- Request only the `vso.code_write` scope. A new scope makes every organization approve the extension again.
+- Keep `azure-devops-extension-sdk` the only runtime dependency, and call REST endpoints with `fetch`.
+- Keep `src/reviewers.js` a thin entry point. Logic takes the SDK, the document, and `fetch` as arguments so tests can pass fakes.
+- Do not load scripts, styles, or fonts from other hosts. Everything the tab needs is bundled into `dist/`.
+- Keep the version in `package.json`, `package-lock.json`, and `vss-extension.json` the same.
+- Use the documented Azure DevOps REST API only, with an explicit `api-version`.
+- Messages shown to users are full sentences that end with a period.
+- Supported Node versions for development are in `package.json` under `engines`. Do not raise them without a reason.
+
+## Validation
+
+Run `npm test`, `npm run lint`, and `npm run test:package` before every commit and push. Run `npm run test:coverage` when changing `src/` or `scripts/`, keep coverage close to 100%, and report any gap with its reason. Do not exclude runtime code from coverage or weaken a test to make it pass.
+
+## Pull Requests
+
+- Work on a topic branch named `<username>/<topic>`, with one coherent commit per pull request. Stack dependent pull requests.
+- Merge only by rebasing, and only when asked. Never push to `master` or force-push it.
+- Update a task-owned branch with `git push --force-with-lease=refs/heads/<branch>:<sha>` after fetching, never with a plain force push.
+- Add a changelog line for features, improvements, and fixes, and update the documents the change affects.
+- Say in pull request descriptions and comments when an AI wrote them.
+
+## Safety
+
+- Publishing to the Visual Studio Marketplace, tags, releases, and credentials each need explicit authorization. See [RELEASING](RELEASING.md).
+- Never commit tokens. Never install or update the extension in an organization, or call a write API against a real pull request, without being asked.
