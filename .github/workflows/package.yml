@@ -21,7 +21,7 @@ jobs:
       fail-fast: false
       matrix:
         entry:
-          - { node: '22.13.0' }
+          - { node: '22.14.0' }
           - { node: '26' }
     steps:
       - name: Check Out Source
@@ -48,6 +48,8 @@ jobs:
         env:
           PACKAGE_ARCHIVE: ${{ steps.archive.outputs.path }}
         run: npm run test:package
+      - name: Simulate a Release
+        run: npm run test:release
       - name: Upload the Retained Archive
         uses: actions/upload-artifact@v7.0.2
         with:
