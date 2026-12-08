@@ -3,4 +3,5 @@ esbuild
 rerequest
 SVG
 tfx
+tinybench
 vsix

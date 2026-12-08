@@ -10,6 +10,7 @@ Read [CONTRIBUTING](CONTRIBUTING.md) and [DESIGN](DESIGN.md) before changing any
 - `assets/demo.gif` is a screen recording of the extension in a real Azure DevOps organization. The manifest packages it, because the Marketplace listing shows it.
 - `npm run build` writes `dist/overview.md`, the Marketplace listing page, from README. Every image README shows below its badges must be an addressable file in `vss-extension.json`, or the listing shows a broken image. Record it again when the tab changes how it looks or behaves.
 - `test/*.test.js` are unit tests, one file per module, and `test/package/` checks the built `.vsix` archive.
+- `bench/` holds the benchmarks. `bench/fixtures.js` generates pull requests from a seed.
 - `npr.config.js` configures the release. `scripts/marketplace.js` publishes the release archive to the Marketplace. `test/release/` runs a whole release against a local Git remote, with GitHub and the Marketplace simulated.
 
 ## Rules to Keep
@@ -27,6 +28,10 @@ Read [CONTRIBUTING](CONTRIBUTING.md) and [DESIGN](DESIGN.md) before changing any
 ## Validation
 
 Run `npm test`, `npm run lint`, and `npm run test:package` before every commit and push. Run `npm run test:release` as well when changing `npr.config.js`, `scripts/`, the manifest, or the release workflow. Run `npm run test:coverage` when changing `src/` or `scripts/`, keep coverage close to 100%, and report any gap with its reason. Do not exclude runtime code from coverage or weaken a test to make it pass.
+
+## Performance
+
+Keep `npm run bench` working when the tab changes. For a change made for speed, run it on the base and on the change, on the same idle machine, and report both sets of numbers in the pull request. Do not add time limits to tests or to CI, because runners vary.
 
 ## Pull Requests
 

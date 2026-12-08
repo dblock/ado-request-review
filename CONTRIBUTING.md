@@ -26,6 +26,15 @@ npm run test:package
 - `npm run test:release` runs a whole release in a temporary copy of the project, against a local Git remote, with GitHub and the Marketplace simulated. Run it when changing `npr.config.js`, `scripts/`, the manifest, or the release workflow.
 - `npm run test:package` builds an archive in a temporary directory and checks its contents. Set `PACKAGE_ARCHIVE` to check an existing archive instead. An empty value means unset.
 
+## Benchmarks
+
+`npm run bench` measures the tab with [tinybench](https://github.com/tinylibs/tinybench) and prints a Markdown table. `npm run bench:quick` is a shorter run with fewer sizes.
+
+- Inputs are pull requests with 10, 100, and 1,000 reviewers, generated from a fixed seed by `bench/fixtures.js`. Nothing large is committed.
+- Each size measures the model alone, rendering, a re-request from everyone who voted, and the tab from start to finish through `main`, with a fake SDK and a `fetch` that answers from memory.
+- Every path is checked for the right result before it is timed.
+- To compare a change, run the same command on the base and on the change, on the same idle machine, a few times each in turn, and compare medians.
+
 ## Tests
 
 Unit tests live in `test/*.test.js`. They pass a fake SDK and a fake `fetch`, and use a `happy-dom` document, so they need no browser and no Azure DevOps organization. The package test lives in `test/package/` and reads the real `.vsix` archive. The release test lives in `test/release/`. It runs real Git and the real build, and publishes nothing. Use `example.com` addresses in fixtures.
@@ -42,4 +51,4 @@ Unit tests live in `test/*.test.js`. They pass a fake SDK and a fake `fetch`, an
 
 ## Continuous Integration
 
-The Test, Lint, and Package workflows run on every pull request. Test runs on the oldest supported Node and the current one, and reports coverage to Coveralls. Package validates a fresh archive, an empty `PACKAGE_ARCHIVE`, and a retained archive, simulates a release, then uploads the archive. The Release workflow runs only when the maintainer starts it, as [RELEASING](RELEASING.md) describes. Workflow, job, and step names use title case.
+The Test, Lint, and Package workflows run on every pull request. Test runs on the oldest supported Node and the current one, and reports coverage to Coveralls. Its Benchmarks job runs the quick benchmarks once and posts the table to the job summary. It asserts no times. Package validates a fresh archive, an empty `PACKAGE_ARCHIVE`, and a retained archive, simulates a release, then uploads the archive. The Release workflow runs only when the maintainer starts it, as [RELEASING](RELEASING.md) describes. Workflow, job, and step names use title case.
