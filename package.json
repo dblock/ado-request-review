@@ -1,7 +1,7 @@
 {
-  "name": "ado-rerequest-review",
+  "name": "ado-request-review",
   "version": "0.1.0",
-  "description": "An Azure DevOps extension that adds a Reviewers tab to pull requests for re-requesting a review.",
+  "description": "An Azure DevOps extension that adds a Reviewers tab to pull requests for requesting a review from a specific reviewer.",
   "private": true,
   "type": "module",
   "engines": {
@@ -47,11 +47,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/dblock/ado-rerequest-review.git"
+    "url": "git+https://github.com/dblock/ado-request-review.git"
   },
-  "homepage": "https://github.com/dblock/ado-rerequest-review#readme",
+  "homepage": "https://github.com/dblock/ado-request-review#readme",
   "bugs": {
-    "url": "https://github.com/dblock/ado-rerequest-review/issues"
+    "url": "https://github.com/dblock/ado-request-review/issues"
   },
   "license": "MIT",
   "author": "Daniel Doubrovkine"

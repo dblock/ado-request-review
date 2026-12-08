@@ -26,7 +26,7 @@ function simulatedTfx({ versions, statuses }) {
 }
 
 const env = { MARKETPLACE_TOKEN: "test-token" };
-const identity = ["--publisher", "dblock", "--extension-id", "rerequest-review"];
+const identity = ["--publisher", "dblock", "--extension-id", "request-review"];
 
 test("publish uploads a new version without waiting, then waits for validation", async () => {
   const { run, calls } = simulatedTfx({ versions: ["0.0.9"], statuses: ["pending", "pending", "success"] });

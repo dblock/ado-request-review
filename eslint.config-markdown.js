@@ -25,7 +25,7 @@ export default [
       "markdown-preferences/no-heading-trailing-punctuation": "error",
       "markdown-preferences/heading-casing": ["error", {
         style: "Title Case",
-        preserveWords: [...preferences.resources.defaultPreserveWords, "ado-rerequest-review", "Non-Goals", "Re-Request", "Re-Requesting"],
+        preserveWords: [...preferences.resources.defaultPreserveWords, "ado-request-review", "Non-Goals"],
       }],
       "paragraph/wrap": ["error", { width: "nowrap" }],
       "prose-spellcheck/spellcheck": ["error", {

@@ -14,13 +14,13 @@ test("the packaged extension contains the manifest, the tab, and its documentati
   // An empty PACKAGE_ARCHIVE means unset: build the archive here.
   let archive = process.env.PACKAGE_ARCHIVE;
   if (!archive) {
-    const outputPath = await mkdtemp(path.join(os.tmpdir(), "ado-rerequest-review-package-"));
+    const outputPath = await mkdtemp(path.join(os.tmpdir(), "ado-request-review-package-"));
     t.after(() => rm(outputPath, { recursive: true, force: true }));
     archive = await createPackage({ outputPath });
   }
   const { version } = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
   // The release names its reproducible archive differently from tfx-cli.
-  assert.ok([`dblock.rerequest-review-${version}.vsix`, `dblock.rerequest-review-v${version}.zip`].includes(path.basename(archive)), archive);
+  assert.ok([`dblock.request-review-${version}.vsix`, `dblock.request-review-v${version}.zip`].includes(path.basename(archive)), archive);
 
   const files = await readArchive(archive);
   for (const name of ["extension.vsixmanifest", "extension.vsomanifest", "dist/reviewers.html", "dist/reviewers.css", "dist/reviewers.js", "dist/overview.md", "assets/logo.png", "assets/demo.gif", "LICENSE"]) {
@@ -30,7 +30,7 @@ test("the packaged extension contains the manifest, the tab, and its documentati
 
   const vsix = files.get("extension.vsixmanifest").toString("utf8");
   const [identity] = vsix.match(/<Identity [^>]*>/);
-  assert.match(identity, / Id="rerequest-review"/);
+  assert.match(identity, / Id="request-review"/);
   assert.match(identity, / Publisher="dblock"/);
   assert.ok(identity.includes(` Version="${version}"`), identity);
 
@@ -46,7 +46,7 @@ test("the packaged extension contains the manifest, the tab, and its documentati
 
 test("the package command reports the archive it wrote", async () => {
   const { version } = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
-  const archive = path.join("out", `dblock.rerequest-review-${version}.vsix`);
+  const archive = path.join("out", `dblock.request-review-${version}.vsix`);
 
   const described = await run(process.execPath, ["scripts/package.js"], { cwd: root });
   assert.equal(described.stdout, `Packaged ${archive}.\n`);
@@ -57,7 +57,7 @@ test("the package command reports the archive it wrote", async () => {
 });
 
 test("unpackPackage extracts exactly the files in the archive, replacing earlier output", async (t) => {
-  const outputPath = await mkdtemp(path.join(os.tmpdir(), "ado-rerequest-review-unpack-"));
+  const outputPath = await mkdtemp(path.join(os.tmpdir(), "ado-request-review-unpack-"));
   t.after(() => rm(outputPath, { recursive: true, force: true }));
   const { version } = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
 
@@ -66,7 +66,7 @@ test("unpackPackage extracts exactly the files in the archive, replacing earlier
   assert.equal(await unpackPackage({ outputPath }), directory);
 
   assert.equal(directory, path.join(outputPath, "vsix"));
-  const files = await readArchive(path.join(outputPath, `dblock.rerequest-review-${version}.vsix`));
+  const files = await readArchive(path.join(outputPath, `dblock.request-review-${version}.vsix`));
   const extracted = (await readdir(directory, { recursive: true, withFileTypes: true })).filter((entry) => entry.isFile()).map((entry) => path.relative(directory, path.join(entry.parentPath, entry.name)).split(path.sep).join("/"));
   assert.deepEqual(extracted.sort(), [...files.keys()].sort());
   for (const [name, content] of files) assert.deepEqual(await readFile(path.join(directory, name)), content);

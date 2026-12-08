@@ -10,7 +10,7 @@ import { PublishToMarketplace } from "./scripts/marketplace.js";
 export function createReleaseWorkflow(services = {}) {
   return new ReleaseWorkflow({
     changelog: new IntrideaChangelog(),
-    project: new ZipArchive({ build: ["npm", "run", "package:unpacked"], directory: "out/vsix", name: "dblock.rerequest-review" }),
+    project: new ZipArchive({ build: ["npm", "run", "package:unpacked"], directory: "out/vsix", name: "dblock.request-review" }),
     publisher: null,
     versionReferences: { "vss-extension.json": [/"version": "(?<version>\d+\.\d+\.\d+)"/u] },
     hooks: new LifecycleHooks().before("push", new PublishToMarketplace()),

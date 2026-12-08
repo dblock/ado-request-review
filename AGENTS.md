@@ -1,6 +1,6 @@
-# Working on ado-rerequest-review
+# Working on ado-request-review
 
-Read [CONTRIBUTING](CONTRIBUTING.md) and [DESIGN](DESIGN.md) before changing anything. This is an Azure DevOps extension that adds a Reviewers tab to pull requests for re-requesting a review. The non-goals are listed in DESIGN.
+Read [CONTRIBUTING](CONTRIBUTING.md) and [DESIGN](DESIGN.md) before changing anything. This is an Azure DevOps extension that adds a Reviewers tab to pull requests for requesting a review from a specific reviewer. The non-goals are listed in DESIGN.
 
 ## Where Things Are
 
