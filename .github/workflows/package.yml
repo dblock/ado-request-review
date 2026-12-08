@@ -21,8 +21,8 @@ jobs:
       fail-fast: false
       matrix:
         entry:
-          - { node: '22.14.0' }
-          - { node: '26' }
+          - { node: '22.14.0', release: false }
+          - { node: '26', release: true }
     steps:
       - name: Check Out Source
         uses: actions/checkout@v7.0.1
@@ -49,6 +49,7 @@ jobs:
           PACKAGE_ARCHIVE: ${{ steps.archive.outputs.path }}
         run: npm run test:package
       - name: Simulate a Release
+        if: matrix.entry.release
         run: npm run test:release
       - name: Upload the Retained Archive
         uses: actions/upload-artifact@v7.0.2
