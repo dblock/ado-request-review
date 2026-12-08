@@ -5,7 +5,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": "^22.13.0 || >=24.0.0"
+    "node": "^22.14.0 || >=24.0.0"
   },
   "scripts": {
     "build": "node scripts/build.js",
@@ -13,8 +13,10 @@
     "test:coverage": "c8 --all --include=\"src/**/*.js\" --include=\"scripts/**/*.js\" --reporter=text --reporter=lcov node --test \"test/*.test.js\" \"test/package/*.test.js\"",
     "lint": "eslint . && eslint --config eslint.config-markdown.js \"**/*.md\"",
     "package": "node scripts/package.js",
+    "package:unpacked": "node scripts/package.js --unpacked",
     "logo": "node scripts/render-logo.js",
-    "test:package": "node --test \"test/package/*.test.js\""
+    "test:package": "node --test \"test/package/*.test.js\"",
+    "test:release": "node --test \"test/release/*.test.js\""
   },
   "dependencies": {
     "azure-devops-extension-sdk": "5.0.0"
@@ -36,6 +38,7 @@
     "eslint-plugin-yml": "3.10.1",
     "globals": "17.15.0",
     "happy-dom": "21.0.4",
+    "npm-package-release": "0.6.0",
     "tfx-cli": "0.24.2",
     "yauzl": "3.4.0"
   },

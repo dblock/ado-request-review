@@ -6,4 +6,5 @@
 - [#4](https://github.com/dblock/ado-rerequest-review/pull/4): Rewrote README for people installing the extension, with requirements and limitations - [@dblock](https://github.com/dblock).
 - [#5](https://github.com/dblock/ado-rerequest-review/pull/5): Added a logo, which is also the extension icon - [@dblock](https://github.com/dblock).
 - [#6](https://github.com/dblock/ado-rerequest-review/pull/6): Added a demo recording to README, and a Marketplace listing page built from README - [@dblock](https://github.com/dblock).
+- [#7](https://github.com/dblock/ado-rerequest-review/pull/7): Added a release workflow that publishes to the Visual Studio Marketplace and creates the GitHub Release - [@dblock](https://github.com/dblock).
 - Your contribution here.

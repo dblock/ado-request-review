@@ -10,6 +10,7 @@ Read [CONTRIBUTING](CONTRIBUTING.md) and [DESIGN](DESIGN.md) before changing any
 - `assets/demo.gif` is a screen recording of the extension in a real Azure DevOps organization. The manifest packages it, because the Marketplace listing shows it.
 - `npm run build` writes `dist/overview.md`, the Marketplace listing page, from README. Every image README shows below its badges must be an addressable file in `vss-extension.json`, or the listing shows a broken image. Record it again when the tab changes how it looks or behaves.
 - `test/*.test.js` are unit tests, one file per module, and `test/package/` checks the built `.vsix` archive.
+- `npr.config.js` configures the release. `scripts/marketplace.js` publishes the release archive to the Marketplace. `test/release/` runs a whole release against a local Git remote, with GitHub and the Marketplace simulated.
 
 ## Rules to Keep
 
@@ -25,7 +26,7 @@ Read [CONTRIBUTING](CONTRIBUTING.md) and [DESIGN](DESIGN.md) before changing any
 
 ## Validation
 
-Run `npm test`, `npm run lint`, and `npm run test:package` before every commit and push. Run `npm run test:coverage` when changing `src/` or `scripts/`, keep coverage close to 100%, and report any gap with its reason. Do not exclude runtime code from coverage or weaken a test to make it pass.
+Run `npm test`, `npm run lint`, and `npm run test:package` before every commit and push. Run `npm run test:release` as well when changing `npr.config.js`, `scripts/`, the manifest, or the release workflow. Run `npm run test:coverage` when changing `src/` or `scripts/`, keep coverage close to 100%, and report any gap with its reason. Do not exclude runtime code from coverage or weaken a test to make it pass.
 
 ## Pull Requests
 
@@ -38,4 +39,8 @@ Run `npm test`, `npm run lint`, and `npm run test:package` before every commit a
 ## Safety
 
 - Publishing to the Visual Studio Marketplace, tags, releases, and credentials each need explicit authorization. See [RELEASING](RELEASING.md).
+- Only the Release workflow publishes, and only when the maintainer runs it. Never run it, publish a release version by hand, or move a tag.
+- The release pushes to `master` directly. This is the only exception to pull requests. The ruleset that allows it lets every writer push, so keep using pull requests for all other work.
+- The release must stay safe to run again. It asks the Marketplace which versions exist before it uploads. Keep the Marketplace upload before the tag push.
+- Test release changes with `npm run test:release`, never against the real Marketplace or GitHub.
 - Never commit tokens. Never install or update the extension in an organization, or call a write API against a real pull request, without being asked.

@@ -58,6 +58,15 @@ The logo is a blue arrow circling a green check mark on a white tile: an approva
 - `assets/logo.png` is the same drawing at 256 pixels. README shows it, and `vss-extension.json` names it as the extension icon, because Azure DevOps needs a PNG.
 - `scripts/render-logo.js` renders the PNG with `@resvg/resvg-js`, so no tool outside npm is needed. Run `npm run logo` after changing the SVG.
 
+## Releases
+
+[npm-package-release](https://github.com/dblock/npm-package-release) runs the release, configured in `npr.config.js`. It was chosen over a custom script because it already handles the changelog, version files, tags, the GitHub Release, and recovery after a failed run.
+
+- The tool has no Marketplace publisher, so the project is released as a zip archive with no registry. `scripts/marketplace.js` adds the Marketplace as a step before the push. A version the Marketplace rejects is then never tagged.
+- The step runs again when a release is retried. It asks the Marketplace which versions exist and uploads only a missing one.
+- `tfx-cli` writes the current time into the `.vsix` file, so two builds differ. The release extracts the `.vsix` file and lets the tool zip the files again with fixed times. The result is a valid `.vsix` file with the same bytes on every build of a commit. The Marketplace and the GitHub Release get that one file.
+- The workflow signs in with OpenID Connect and gets a short-lived Marketplace token, so there is no secret to store or rotate. `tfx-cli` takes the token only as an argument, not from the environment.
+
 ## Dependencies
 
 The only runtime dependency is `azure-devops-extension-sdk`, for the host handshake, the access token, and the theme. REST calls use `fetch` directly instead of `azure-devops-extension-api`, because the extension makes few calls and the client library would be most of the bundle. Tests use `happy-dom` for a real DOM. It was chosen over `jsdom` because it supports the oldest Node this project develops on.

@@ -2,7 +2,7 @@
 
 ## Setup and Validation
 
-You need Node 22.13 or later, or 24 or later, and npm. Fork the repository, clone your fork, and install dependencies.
+You need Node 22.14 or later, or 24 or later, and npm. Fork the repository, clone your fork, and install dependencies.
 
 ```sh
 npm ci
@@ -22,15 +22,17 @@ npm run test:package
 - `npm run build` bundles the tab into `dist/`.
 - `npm run logo` renders `assets/logo.png` from `assets/logo.svg`. Run it after editing the SVG and commit both files.
 - `npm run package` builds `out/dblock.rerequest-review-<version>.vsix`.
+- `npm run package:unpacked` also extracts that archive into `out/vsix`. The release zips those files.
+- `npm run test:release` runs a whole release in a temporary copy of the project, against a local Git remote, with GitHub and the Marketplace simulated. Run it when changing `npr.config.js`, `scripts/`, the manifest, or the release workflow.
 - `npm run test:package` builds an archive in a temporary directory and checks its contents. Set `PACKAGE_ARCHIVE` to check an existing archive instead. An empty value means unset.
 
 ## Tests
 
-Unit tests live in `test/*.test.js`. They pass a fake SDK and a fake `fetch`, and use a `happy-dom` document, so they need no browser and no Azure DevOps organization. The package test lives in `test/package/` and reads the real `.vsix` archive. Use `example.com` addresses in fixtures.
+Unit tests live in `test/*.test.js`. They pass a fake SDK and a fake `fetch`, and use a `happy-dom` document, so they need no browser and no Azure DevOps organization. The package test lives in `test/package/` and reads the real `.vsix` archive. The release test lives in `test/release/`. It runs real Git and the real build, and publishes nothing. Use `example.com` addresses in fixtures.
 
 ## Pull Requests
 
-- Work on a topic branch named `<username>/<topic>`, and open a pull request against `master`. Nothing is pushed to `master` directly.
+- Work on a topic branch named `<username>/<topic>`, and open a pull request against `master`. Only the Release workflow pushes to `master` directly.
 - Keep each pull request small and focused, with one commit of its own. Stack dependent pull requests, each one based on the branch below it.
 - Pull requests are merged by rebasing. Squash merges and merge commits are disabled.
 - Update a pushed branch only with `git push --force-with-lease`, and never rewrite another contributor's branch.
@@ -40,4 +42,4 @@ Unit tests live in `test/*.test.js`. They pass a fake SDK and a fake `fetch`, an
 
 ## Continuous Integration
 
-The Test, Lint, and Package workflows run on every pull request. Test runs on the oldest supported Node and the current one, and reports coverage to Coveralls. Package validates a fresh archive, an empty `PACKAGE_ARCHIVE`, and a retained archive, then uploads it. Workflow, job, and step names use title case.
+The Test, Lint, and Package workflows run on every pull request. Test runs on the oldest supported Node and the current one, and reports coverage to Coveralls. Package validates a fresh archive, an empty `PACKAGE_ARCHIVE`, and a retained archive, simulates a release, then uploads the archive. The Release workflow runs only when the maintainer starts it, as [RELEASING](RELEASING.md) describes. Workflow, job, and step names use title case.
