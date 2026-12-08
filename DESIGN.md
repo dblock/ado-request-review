@@ -27,6 +27,8 @@ The host passes `pullRequestId` and `repositoryId` in the tab's configuration, a
 
 The tab builds its elements with `textContent`, never with markup from Azure DevOps. Reviewers are shown with initials instead of profile images, because image requests from the extension's frame depend on third-party cookies. Colors come from the theme variables that the SDK applies, with fallbacks.
 
+The tab builds the whole list again whenever the pull request is loaded. Building elements is nearly all of the tab's own time, so a running request does not build anything: it removes the messages and disables the buttons of the list that is already there. The tab keeps references to those elements from the last render instead of querying the document. Updating single rows after a request was rejected, because the list is small and one full render keeps the code simple.
+
 ## Non-Goals
 
 - A button in the reviewers sidebar.
