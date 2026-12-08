@@ -51,8 +51,8 @@ The workflow cannot run until all of this exists. Each item needs authorization 
 
 The manifest sets `"public": true`, so a release is listed for everyone. The Marketplace requires a verified publisher for that.
 
-- A Microsoft Entra application with a federated credential for this repository and the `release` environment. Its subject is `repo:dblock/ado-request-review:environment:release`.
-- That application's service principal as a member of the `dblock` Marketplace publisher, with permission to publish.
+- A Microsoft Entra application with a federated credential for this repository and the `release` environment. Its subject is `repo:dblock@542335/ado-request-review@1487700853:environment:release`. GitHub includes the owner and repository IDs in the subject, and Entra refuses the sign-in if they are missing. `gh api repos/dblock/ado-request-review/actions/oidc/customization/sub` shows the prefix.
+- That application's service principal as a member of the `dblock` Marketplace publisher, with permission to publish. The Members page takes the ID from the service principal's own Marketplace profile, not its ID in an organization.
 - A `release` environment in this repository, limited to `master`, with the variables `AZURE_CLIENT_ID` and `AZURE_TENANT_ID`.
 - A branch ruleset that lets the workflow push to `master`. The pull request rule must be removed. The rules against force pushes and deletion stay. This lets every writer push to `master`, not only the workflow. Ordinary development still goes through pull requests.
 
