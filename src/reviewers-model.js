@@ -1,7 +1,7 @@
 const VOTES = new Map([
   [10, { label: "Approved", tone: "success" }],
   [5, { label: "Approved with suggestions", tone: "success" }],
-  [0, { label: "No vote yet", tone: "neutral" }],
+  [0, { label: "No vote", tone: "neutral" }],
   [-5, { label: "Waiting for author", tone: "warning" }],
   [-10, { label: "Rejected", tone: "error" }],
 ]);
@@ -17,27 +17,79 @@ export function describeVote(vote) {
 }
 
 /**
- * Says whether a review can be re-requested from a reviewer, and why not when it cannot.
+ * Says whether a review was requested from a reviewer and is still outstanding.
  *
- * @param {{ status: string }} pullRequest The pull request.
- * @param {{ vote: number, isContainer?: boolean }} reviewer One of its reviewers.
- * @returns {{ allowed: boolean, reason?: string }}
+ * Azure DevOps removes the flag when the reviewer votes.
+ *
+ * @param {{ vote: number, isFlagged?: boolean }} reviewer The reviewer.
+ * @returns {boolean}
  */
-export function eligibility(pullRequest, reviewer) {
-  if (pullRequest.status !== "active") return { allowed: false, reason: `The pull request is ${pullRequest.status}.` };
-  if (reviewer.isContainer) return { allowed: false, reason: "Teams and groups cannot be asked again." };
-  if (reviewer.vote === 0) return { allowed: false, reason: "Review already requested." };
-  return { allowed: true };
+export function isRequested(reviewer) {
+  return reviewer.vote === 0 && reviewer.isFlagged === true;
+}
+
+const REQUEST = /^((?:@<[0-9a-f-]+>\s*)+)Please review this pull request(?: again)?\.$/i;
+
+/**
+ * Finds the latest request for each reviewer in the comments that this extension posted.
+ *
+ * @param {Array<{ isDeleted?: boolean, comments?: Array<{ content?: string, publishedDate?: string, author?: { displayName?: string } }> }>} threads The pull request's comment threads.
+ * @returns {Map<string, { by?: string, at?: string }>} The requests by lowercase reviewer ID.
+ */
+export function findRequests(threads) {
+  const requests = new Map();
+  for (const thread of threads) {
+    const [comment] = thread.comments ?? [];
+    const match = thread.isDeleted || comment?.isDeleted ? null : REQUEST.exec(comment?.content ?? "");
+    if (!match) continue;
+    const request = { by: comment.author?.displayName, at: comment.publishedDate };
+    for (const [, id] of match[1].matchAll(/@<([^>]+)>/g)) {
+      const key = id.toLowerCase();
+      const earlier = requests.get(key);
+      if (!earlier || String(earlier.at ?? "") <= String(request.at ?? "")) requests.set(key, request);
+    }
+  }
+  return requests;
 }
 
 /**
- * Lists the reviewers a review can be re-requested from.
+ * Describes where a reviewer stands: suggested, requested, or voted.
+ *
+ * @param {{ id?: string, vote: number, isFlagged?: boolean }} reviewer The reviewer.
+ * @param {Map<string, { by?: string, at?: string }>} [requests] The requests found in the comments.
+ * @returns {{ label: string, tone: "success" | "neutral" | "warning" | "error" }}
+ */
+export function describeReviewer(reviewer, requests = new Map()) {
+  if (reviewer.vote !== 0) return describeVote(reviewer.vote);
+  if (!isRequested(reviewer)) return { label: "Suggested", tone: "neutral" };
+  const { by, at } = requests.get(String(reviewer.id).toLowerCase()) ?? {};
+  const date = at ? new Date(at) : undefined;
+  const on = date && !Number.isNaN(date.getTime()) ? ` on ${new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(date)}` : "";
+  return { label: `Review requested${by ? ` by ${by}` : ""}${on}`, tone: "warning" };
+}
+
+/**
+ * Says what can be asked of a reviewer, and why nothing can when that is so.
+ *
+ * @param {{ status: string }} pullRequest The pull request.
+ * @param {{ vote: number, isContainer?: boolean, isFlagged?: boolean }} reviewer One of its reviewers.
+ * @returns {{ allowed: boolean, action?: string, reason?: string }}
+ */
+export function eligibility(pullRequest, reviewer) {
+  if (pullRequest.status !== "active") return { allowed: false, reason: `The pull request is ${pullRequest.status}.` };
+  if (reviewer.isContainer) return { allowed: false, reason: "Teams and groups cannot be asked." };
+  if (reviewer.vote !== 0) return { allowed: true, action: "Re-request review" };
+  return { allowed: true, action: isRequested(reviewer) ? "Request again" : "Request review" };
+}
+
+/**
+ * Lists the reviewers who voted and can be asked again.
  *
  * @param {{ status: string, reviewers?: Array<{ vote: number, isContainer?: boolean }> }} pullRequest The pull request.
- * @returns {Array<object>} The eligible reviewers.
+ * @returns {Array<object>} The reviewers.
  */
-export function eligibleReviewers(pullRequest) {
-  return (pullRequest.reviewers ?? []).filter((reviewer) => eligibility(pullRequest, reviewer).allowed);
+export function reviewersWhoVoted(pullRequest) {
+  return (pullRequest.reviewers ?? []).filter((reviewer) => reviewer.vote !== 0 && eligibility(pullRequest, reviewer).allowed);
 }
 
 /**

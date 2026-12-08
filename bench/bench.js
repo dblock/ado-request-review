@@ -4,7 +4,7 @@ import { Window } from "happy-dom";
 import { Bench } from "tinybench";
 import { createApp } from "../src/app.js";
 import { main } from "../src/main.js";
-import { describeVote, eligibleReviewers, initials } from "../src/reviewers-model.js";
+import { describeReviewer, eligibility, initials, reviewersWhoVoted } from "../src/reviewers-model.js";
 import { pullRequest } from "./fixtures.js";
 
 const quick = process.argv.includes("--quick");
@@ -15,16 +15,16 @@ const bench = new Bench(quick ? { time: 100, warmupTime: 20 } : { time: 1000, wa
  * Describes every reviewer the way a row does, without a document.
  *
  * @param {object} fixture A pull request.
- * @returns {{ rows: number, eligible: number }} How many reviewers were described and can be asked again.
+ * @returns {{ rows: number, eligible: number }} How many reviewers were described and how many voted.
  */
 function model(fixture) {
   let rows = 0;
   for (const reviewer of fixture.reviewers) {
-    describeVote(reviewer.vote);
+    describeReviewer(reviewer);
     initials(reviewer.displayName);
     rows++;
   }
-  return { rows, eligible: eligibleReviewers(fixture).length };
+  return { rows, eligible: reviewersWhoVoted(fixture).length };
 }
 
 /**
@@ -37,7 +37,7 @@ function tab(fixture) {
   const { document } = new Window();
   const root = document.createElement("main");
   document.body.append(root);
-  const client = { getPullRequest: async () => fixture, resetVotes: async () => {}, mention: async () => {} };
+  const client = { getPullRequest: async () => fixture, getThreads: async () => [], resetVotes: async () => {}, mention: async () => {}, flag: async () => {} };
   return { app: createApp({ document, root, client }), root };
 }
 
@@ -67,8 +67,8 @@ function host(fixture) {
 
 for (const size of sizes) {
   const fixture = pullRequest(size);
-  const eligible = eligibleReviewers(fixture);
-  const buttons = eligible.length + (eligible.length > 1 ? 1 : 0);
+  const eligible = reviewersWhoVoted(fixture);
+  const buttons = fixture.reviewers.filter((reviewer) => eligibility(fixture, reviewer).allowed).length + (eligible.length > 1 ? 1 : 0);
 
   // Check each path before timing it, so a benchmark never measures broken behavior.
   assert.deepEqual(model(fixture), { rows: size, eligible: eligible.length });

@@ -6,10 +6,13 @@ import { createApp } from "../src/app.js";
 const ANA = { id: "a", displayName: "Ana Ruiz", vote: 10 };
 const BEN = { id: "b", displayName: "Ben Okafor", vote: -5 };
 const CHLOE = { id: "c", displayName: "Chloe Tan", vote: 0 };
+const DANA = "Dana Lee";
+const ASKED = "2026-12-07T12:00:00Z";
+const REQUESTED = `Review requested by ${DANA} on ${new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date(ASKED))}`;
 const TEAM = { id: "t", displayName: "Platform Team", vote: 5, isContainer: true };
 
 /**
- * Creates the app over a fake client whose pull request changes as votes are reset.
+ * Creates the app over a fake client whose pull request changes as reviews are requested.
  *
  * @param {object} pullRequest The pull request the client starts with.
  * @param {object} [overrides] Client methods to replace.
@@ -19,13 +22,22 @@ function setup(pullRequest, overrides = {}) {
   const root = document.createElement("main");
   document.body.append(root);
   const calls = [];
+  const threads = [];
   const client = {
     getPullRequest: async () => structuredClone(pullRequest),
+    getThreads: async () => structuredClone(threads),
     resetVotes: async (ids) => {
       calls.push(["resetVotes", ids]);
       for (const reviewer of pullRequest.reviewers) if (ids.includes(reviewer.id)) reviewer.vote = 0;
     },
-    mention: async (ids) => { calls.push(["mention", ids]); },
+    mention: async (ids) => {
+      calls.push(["mention", ids]);
+      threads.push({ comments: [{ content: `${ids.map((id) => `@<${id}>`).join(" ")} Please review this pull request.`, author: { displayName: DANA }, publishedDate: ASKED }] });
+    },
+    flag: async (id) => {
+      calls.push(["flag", id]);
+      pullRequest.reviewers.find((reviewer) => reviewer.id === id).isFlagged = true;
+    },
     ...overrides,
   };
   const app = createApp({ document, root, client });
@@ -43,13 +55,13 @@ test("the tab lists each reviewer with a vote and a button or a reason", async (
 
   await app.load();
 
-  assert.deepEqual(text(".introduction"), ["Re-requesting a review resets the reviewer's vote and mentions them in a comment."]);
+  assert.deepEqual(text(".introduction"), ["Requesting a review mentions the reviewer in a comment and shows them as requested. Re-requesting also resets their vote."]);
   assert.deepEqual(text(".name"), ["Ana Ruiz", "Ben Okafor", "Chloe Tan", "Platform Team"]);
-  assert.deepEqual(text(".vote"), ["Approved", "Waiting for author", "No vote yet", "Approved with suggestions"]);
+  assert.deepEqual(text(".vote"), ["Approved", "Waiting for author", "Suggested", "Approved with suggestions"]);
   assert.deepEqual(text(".avatar"), ["AR", "BO", "CT", "PT"]);
-  assert.deepEqual(text(".reason"), ["Review already requested.", "Teams and groups cannot be asked again."]);
+  assert.deepEqual(text(".reason"), ["Teams and groups cannot be asked."]);
   assert.deepEqual(buttons().map((button) => button.getAttribute("aria-label") ?? button.textContent), [
-    "Re-request review from Ana Ruiz", "Re-request review from Ben Okafor", "Re-request from all who voted",
+    "Re-request review from Ana Ruiz", "Re-request review from Ben Okafor", "Request review from Chloe Tan", "Re-request from all who voted",
   ]);
   assert.ok(buttons().every((button) => button.type === "button" && !button.disabled));
   assert.equal(root.querySelector("[role]"), null);
@@ -63,11 +75,39 @@ test("clicking a reviewer's button resets the vote, comments, and refreshes the 
   assert.ok(buttons().every((button) => button.disabled));
   await settle();
 
-  assert.deepEqual(calls, [["resetVotes", ["a"]], ["mention", ["a"]]]);
+  assert.deepEqual(calls, [["resetVotes", ["a"]], ["mention", ["a"]], ["flag", "a"]]);
   assert.deepEqual(text("[role=status]"), ["Review re-requested from Ana Ruiz."]);
-  assert.deepEqual(text(".vote"), ["No vote yet", "Waiting for author"]);
-  assert.deepEqual(buttons().map((button) => button.getAttribute("aria-label")), ["Re-request review from Ben Okafor"]);
+  assert.deepEqual(text(".vote"), [REQUESTED, "Waiting for author"]);
+  assert.deepEqual(buttons().map((button) => button.getAttribute("aria-label")), ["Request again from Ana Ruiz", "Re-request review from Ben Okafor"]);
   assert.ok(buttons().every((button) => !button.disabled));
+});
+
+test("a suggested reviewer is requested without a vote reset, and can then be asked again", async () => {
+  const { app, calls, text, buttons, settle } = setup(active(ANA, CHLOE));
+  await app.load();
+  assert.deepEqual(text(".vote"), ["Approved", "Suggested"]);
+
+  buttons()[1].click();
+  await settle();
+
+  assert.deepEqual(calls, [["mention", ["c"]], ["flag", "c"]]);
+  assert.deepEqual(text("[role=status]"), ["Review requested from Chloe Tan."]);
+  assert.deepEqual(text(".vote"), ["Approved", REQUESTED]);
+  assert.deepEqual(buttons().map((button) => button.getAttribute("aria-label")), ["Re-request review from Ana Ruiz", "Request again from Chloe Tan"]);
+
+  buttons()[1].click();
+  await settle();
+
+  assert.deepEqual(calls.slice(2), [["mention", ["c"]], ["flag", "c"]]);
+  assert.deepEqual(text("[role=status]"), ["Review requested from Chloe Tan."]);
+});
+
+test("a reviewer flagged outside the tab is shown as requested without a name", async () => {
+  const { app, text } = setup(active({ ...CHLOE, isFlagged: true }));
+
+  await app.load();
+
+  assert.deepEqual(text(".vote"), ["Review requested"]);
 });
 
 test("the button for everyone asks all who voted in one request", async () => {
@@ -77,9 +117,10 @@ test("the button for everyone asks all who voted in one request", async () => {
   buttons().at(-1).click();
   await settle();
 
-  assert.deepEqual(calls, [["resetVotes", ["a", "b", "d"]], ["mention", ["a", "b", "d"]]]);
+  assert.deepEqual(calls, [["resetVotes", ["a", "b", "d"]], ["mention", ["a", "b", "d"]], ["flag", "a"], ["flag", "b"], ["flag", "d"]]);
   assert.deepEqual(text("[role=status]"), ["Review re-requested from Ana Ruiz, Ben Okafor, and Dev Patel."]);
-  assert.deepEqual(buttons(), []);
+  assert.deepEqual(text(".vote"), [REQUESTED, REQUESTED, "Suggested", REQUESTED]);
+  assert.deepEqual(buttons().map((button) => button.textContent), ["Request again", "Request again", "Request review", "Request again"]);
 });
 
 test("a second request is ignored while one is running", async () => {
@@ -88,7 +129,7 @@ test("a second request is ignored while one is running", async () => {
 
   await Promise.all([app.request([ANA, BEN]), app.request([ANA])]);
 
-  assert.deepEqual(calls, [["resetVotes", ["a", "b"]], ["mention", ["a", "b"]]]);
+  assert.deepEqual(calls, [["resetVotes", ["a", "b"]], ["mention", ["a", "b"]], ["flag", "a"], ["flag", "b"]]);
 });
 
 test("a failed request shows the error and the current votes", async () => {
@@ -110,7 +151,7 @@ test("a later success clears an earlier error", async () => {
 
   await app.request([ANA]);
   assert.deepEqual(text("[role=alert]"), ["The vote was reset, but the comment that notifies the reviewer failed: Locked."]);
-  assert.deepEqual(text(".vote"), ["No vote yet"]);
+  assert.deepEqual(text(".vote"), ["Suggested"]);
 
   fail = false;
   await app.request([ANA]);
@@ -222,7 +263,7 @@ test("a request before the tab has loaded still shows the tab", async () => {
 
   await app.request([ANA]);
 
-  assert.deepEqual(calls, [["resetVotes", ["a"]], ["mention", ["a"]]]);
+  assert.deepEqual(calls, [["resetVotes", ["a"]], ["mention", ["a"]], ["flag", "a"]]);
   assert.deepEqual(text("[role=status]"), ["Review re-requested from Ana Ruiz."]);
   assert.deepEqual(text(".name"), ["Ana Ruiz", "Ben Okafor"]);
 });
