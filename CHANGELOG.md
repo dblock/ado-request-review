@@ -16,4 +16,5 @@
 - [#14](https://github.com/dblock/ado-request-review/pull/14): Renamed the project to ado-request-review and the extension to Request Review - [@dblock](https://github.com/dblock).
 - [#16](https://github.com/dblock/ado-request-review/pull/16): Recorded the demo again, requesting a review from a suggested reviewer - [@dblock](https://github.com/dblock).
 - [#17](https://github.com/dblock/ado-request-review/pull/17): Shortened README and moved the limitations to DESIGN - [@dblock](https://github.com/dblock).
+- [#18](https://github.com/dblock/ado-request-review/pull/18): The extension is listed publicly in the Marketplace - [@dblock](https://github.com/dblock).
 - Your contribution here.
