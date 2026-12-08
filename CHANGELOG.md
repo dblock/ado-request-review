@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (Next)
+## 0.1.0 (2026/12/08)
 
 - [#2](https://github.com/dblock/ado-request-review/pull/2): Added the Reviewers tab, which re-requests a review by resetting the vote and mentioning the reviewer - [@dblock](https://github.com/dblock).
 - [#4](https://github.com/dblock/ado-request-review/pull/4): Rewrote README for people installing the extension, with requirements and limitations - [@dblock](https://github.com/dblock).
@@ -17,4 +17,3 @@
 - [#16](https://github.com/dblock/ado-request-review/pull/16): Recorded the demo again, requesting a review from a suggested reviewer - [@dblock](https://github.com/dblock).
 - [#17](https://github.com/dblock/ado-request-review/pull/17): Shortened README and moved the limitations to DESIGN - [@dblock](https://github.com/dblock).
 - [#18](https://github.com/dblock/ado-request-review/pull/18): The extension is listed publicly in the Marketplace - [@dblock](https://github.com/dblock).
-- Your contribution here.
