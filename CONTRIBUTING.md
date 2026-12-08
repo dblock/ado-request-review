@@ -39,6 +39,8 @@ npm run test:package
 
 Unit tests live in `test/*.test.js`. They pass a fake SDK and a fake `fetch`, and use a `happy-dom` document, so they need no browser and no Azure DevOps organization. The package test lives in `test/package/` and reads the real `.vsix` archive. The release test lives in `test/release/`. It runs real Git and the real build, and publishes nothing. Use `example.com` addresses in fixtures.
 
+To check notifications against a real organization, post the comment and read the notification logs of Azure DevOps. No mailbox is needed. The logs are at `_apis/notification/diagnosticlogs/<source>/entries` with `startTime` and `endTime`. Source `a4804dcf-4bb6-4109-b61c-e59c2e8a9ff7` lists processed events, and a mention appears as `ms.vss-mentions.identity-mention-event`. Source `a96d6177-beef-477a-a2ee-2c31433214d0` lists deliveries, and `stats.EmailCounters` counts the emails sent.
+
 ## Pull Requests
 
 - Work on a topic branch named `<username>/<topic>`, and open a pull request against `master`. Only the Release workflow pushes to `master` directly.

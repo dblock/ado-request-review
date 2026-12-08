@@ -13,7 +13,7 @@ Azure DevOps offers extensions two places on the pull request page: a tab (`ms.v
 Re-requesting a review does two things.
 
 1. It resets the reviewer's vote with `PATCH /_apis/git/repositories/{repository}/pullRequests/{pullRequest}/reviewers` and a body that lists reviewer IDs. Azure DevOps allows this for any identity with the Contribute to pull requests permission and records it in the pull request as a vote reset.
-2. It posts one comment on the pull request that mentions the reviewers as `@<identity ID>`, so Azure DevOps notifies them the way it notifies anyone who is mentioned. The comment's thread is created closed, so it does not count as an unresolved comment under a comment resolution policy.
+2. It posts one comment on the pull request that mentions the reviewers as `@<identity ID>`, so Azure DevOps notifies them the way it notifies anyone who is mentioned. The comment's thread is created closed, so it does not count as an unresolved comment under a comment resolution policy. The email comes from the built-in mention notification of Azure DevOps. Its notification logs show one email for a mention, also when people mention themselves, and none from the subscription for new pull request comments. The mention is therefore what notifies the reviewer, and a comment without one would not.
 
 Asking several reviewers at once makes one reset call and one comment. If the reset fails, no comment is posted. If the comment fails, the error says that the votes were already reset. The tab reloads the reviewers after every attempt, so it shows what Azure DevOps has.
 

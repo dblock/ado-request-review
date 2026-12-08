@@ -29,7 +29,7 @@ Open a pull request and select the Reviewers tab. It lists every reviewer with t
 - Select **Re-request review** next to a reviewer to ask that person again.
 - Select **Re-request from all who voted** to ask everyone who voted. They are mentioned together in one comment.
 
-The reviewer's vote goes back to no vote, and Azure DevOps notifies them about the mention. The comment is created resolved, so it does not block a pull request that requires all comments to be resolved.
+The reviewer's vote goes back to no vote, and Azure DevOps emails them about the mention. The comment is created resolved, so it does not block a pull request that requires all comments to be resolved.
 
 A review can be re-requested only from a person who has voted, and only while the pull request is active. Each other row says why it has no button.
 
@@ -43,7 +43,7 @@ A review can be re-requested only from a person who has voted, and only while th
 
 - You need the Contribute to pull requests permission on the repository. Without it, the tab shows the error from Azure DevOps.
 - The vote reset and the comment are made in your name.
-- Azure DevOps sends the notification. The reviewer's own notification settings decide whether they get an email.
+- Azure DevOps sends the email, not the extension. It goes to the reviewer's preferred notification address in Azure DevOps.
 - The button is on its own tab because Azure DevOps does not let extensions add to the reviewers list on the Overview tab.
 - If the comment fails after the vote was reset, the tab says so. Mention the reviewer yourself, because the button is gone once the vote is reset.
 
