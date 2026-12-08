@@ -28,7 +28,7 @@ Requesting a review does up to three things, in this order.
 
 Asking several reviewers at once makes one reset call, one comment, and one flag call per reviewer. If the reset fails, no comment is posted. If the comment or a flag fails, the error says what was already done. The tab reloads the reviewers and comments after every attempt, so it shows what Azure DevOps has. The button stays after a request and works as a reminder.
 
-Any individual reviewer can be asked. Teams and groups are listed but cannot be asked, and nothing can be requested on a completed or abandoned pull request. People who are not reviewers yet are not suggested. [README](README.md) describes this for users, with the limitations.
+Any individual reviewer can be asked. Teams and groups are listed but cannot be asked, and nothing can be requested on a completed or abandoned pull request. People who are not reviewers yet are not suggested. [README](README.md) describes this for users.
 
 ## Finding the Pull Request
 
@@ -39,6 +39,16 @@ The host passes `pullRequestId` and `repositoryId` in the tab's configuration, a
 The tab builds its elements with `textContent`, never with markup from Azure DevOps. Reviewers are shown with initials instead of profile images, because image requests from the extension's frame depend on third-party cookies. Colors come from the theme variables that the SDK applies, with fallbacks.
 
 The tab builds the whole list again whenever the pull request is loaded. Building elements is nearly all of the tab's own time, so a running request does not build anything: it removes the messages and disables the buttons of the list that is already there. The tab keeps references to those elements from the last render instead of querying the document. Updating single rows after a request was rejected, because the list is small and one full render keeps the code simple.
+
+## Limitations
+
+- Requesting needs the Contribute to pull requests permission on the repository. Without it, the tab shows the error from Azure DevOps.
+- The vote reset and the comment are made in the name of the person who selects the button.
+- Suggested and requested are shown only on this tab. The reviewers list on the Overview tab does not change, and Azure DevOps has already emailed every reviewer once when they were added.
+- A reviewer whom someone flagged in another way also shows as requested, without a name or date.
+- Azure DevOps sends the email, not the extension. It goes to the reviewer's preferred notification address in Azure DevOps.
+- If the comment fails after the vote was reset, the tab says so. Selecting the button again retries.
+- Only an organization owner or a project collection administrator can install extensions. Anyone else can request the installation from the Marketplace page.
 
 ## Non-Goals
 
