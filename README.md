@@ -24,6 +24,8 @@ It works with Azure DevOps Services. Azure DevOps Server is not supported.
 
 Open a pull request and select the Reviewers tab. It lists every reviewer with their vote.
 
+<img src="assets/demo.gif" alt="Demo: selecting Re-request review on the Reviewers tab resets the reviewer's vote and posts a comment that mentions them" width="900">
+
 - Select **Re-request review** next to a reviewer to ask that person again.
 - Select **Re-request from all who voted** to ask everyone who voted. They are mentioned together in one comment.
 

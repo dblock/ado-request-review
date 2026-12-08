@@ -47,7 +47,8 @@ The tab builds its elements with `textContent`, never with markup from Azure Dev
 - `src/rerequest.js` resets votes and then posts the comment.
 - `src/app.js` renders the tab and handles the buttons.
 - `scripts/build.js` bundles the entry point into `dist/` with esbuild, and `scripts/package.js` builds the `.vsix` archive with `tfx-cli`.
-- `assets/` holds the logo. See [Logo](#logo).
+- `assets/` holds the logo and `demo.gif`, the recording in README. See [Logo](#logo).
+- `dist/overview.md` is the Marketplace listing page. The build writes it from README without the logo, title, and badges, because the listing already shows the icon and name. It also turns each `<img>` into a Markdown image, because the Marketplace resolves relative paths only in those, and points links to other documents at GitHub.
 
 ## Logo
 
