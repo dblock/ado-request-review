@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { build as bundle } from "esbuild";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const repository = "https://github.com/dblock/ado-rerequest-review";
+const repository = "https://github.com/dblock/ado-request-review";
 
 /**
  * Turns README into the Marketplace listing page.

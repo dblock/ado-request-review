@@ -16,18 +16,18 @@ The version lives in `package.json`, `package-lock.json`, and `vss-extension.jso
 2. Run the workflow from `master`.
 
    ```sh
-   gh workflow run release.yml --repo dblock/ado-rerequest-review
+   gh workflow run release.yml --repo dblock/ado-request-review
    ```
 
    Add `-f version=0.2.0` to release a version other than the one in `package.json`.
 
-3. When the run finishes, check the [Marketplace listing](https://marketplace.visualstudio.com/items?itemName=dblock.rerequest-review), the `v<version>` tag, the GitHub Release and its `dblock.rerequest-review-v<version>.zip` asset, and the next version on `master`.
+3. When the run finishes, check the [Marketplace listing](https://marketplace.visualstudio.com/items?itemName=dblock.request-review), the `v<version>` tag, the GitHub Release and its `dblock.request-review-v<version>.zip` asset, and the next version on `master`.
 
 ## What the Workflow Does
 
 1. It runs `npm test` and `npm run lint`.
 2. It dates the CHANGELOG heading and commits the release.
-3. It runs `npm run package:unpacked`, which packages the extension with `tfx-cli` and extracts it into `out/vsix`. It zips those files into `dblock.rerequest-review-v<version>.zip`. The archive is a valid `.vsix` file under another name. Building the same commit again gives the same bytes.
+3. It runs `npm run package:unpacked`, which packages the extension with `tfx-cli` and extracts it into `out/vsix`. It zips those files into `dblock.request-review-v<version>.zip`. The archive is a valid `.vsix` file under another name. Building the same commit again gives the same bytes.
 4. It checks that archive with `npm run test:package`.
 5. It uploads the archive to the Marketplace and waits until the Marketplace has validated it.
 6. It pushes the release commit and the tag, and creates the GitHub Release with the same archive.
@@ -49,7 +49,7 @@ The workflow has no stored secret. It signs in to Microsoft Entra with GitHub's 
 
 The workflow cannot run until all of this exists. Each item needs authorization from the maintainer.
 
-- A Microsoft Entra application with a federated credential for this repository and the `release` environment. Its subject is `repo:dblock/ado-rerequest-review:environment:release`.
+- A Microsoft Entra application with a federated credential for this repository and the `release` environment. Its subject is `repo:dblock/ado-request-review:environment:release`.
 - That application's service principal as a member of the `dblock` Marketplace publisher, with permission to publish.
 - A `release` environment in this repository, limited to `master`, with the variables `AZURE_CLIENT_ID` and `AZURE_TENANT_ID`.
 - A branch ruleset that lets the workflow push to `master`. The pull request rule must be removed. The rules against force pushes and deletion stay. This lets every writer push to `master`, not only the workflow. Ordinary development still goes through pull requests.

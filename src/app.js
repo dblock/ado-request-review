@@ -1,5 +1,5 @@
 import { describeReviewer, eligibility, findRequests, initials, reviewersWhoVoted } from "./reviewers-model.js";
-import { rerequest } from "./rerequest.js";
+import { requestReview } from "./request.js";
 
 const INTRODUCTION = "Requesting a review mentions the reviewer in a comment and shows them as requested. Re-requesting also resets their vote.";
 
@@ -124,7 +124,7 @@ export function createApp({ document, root, client }) {
     Object.assign(state, { busy: true, notice: undefined, error: undefined });
     renderBusy();
     try {
-      await rerequest(client, reviewers);
+      await requestReview(client, reviewers);
       state.notice = `Review ${reviewers.some((reviewer) => reviewer.vote !== 0) ? "re-requested" : "requested"} from ${list(reviewers.map((reviewer) => reviewer.displayName))}.`;
     } catch (error) {
       state.error = error.message;

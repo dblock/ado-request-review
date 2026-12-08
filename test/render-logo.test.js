@@ -22,7 +22,7 @@ function dimensions(png) {
 }
 
 test("renderLogo writes a square PNG of the requested size", async (t) => {
-  const outdir = await mkdtemp(path.join(os.tmpdir(), "ado-rerequest-review-logo-"));
+  const outdir = await mkdtemp(path.join(os.tmpdir(), "ado-request-review-logo-"));
   t.after(() => rm(outdir, { recursive: true, force: true }));
   const output = path.join(outdir, "nested", "logo.png");
 

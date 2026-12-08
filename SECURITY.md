@@ -6,4 +6,4 @@ Security fixes go into the latest release.
 
 ## Reporting a Vulnerability
 
-Do not open a public issue for a vulnerability. Report it privately through GitHub's [private vulnerability reporting](https://github.com/dblock/ado-rerequest-review/security/advisories/new).
+Do not open a public issue for a vulnerability. Report it privately through GitHub's [private vulnerability reporting](https://github.com/dblock/ado-request-review/security/advisories/new).

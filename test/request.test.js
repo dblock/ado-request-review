@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { rerequest } from "../src/rerequest.js";
+import { requestReview } from "../src/request.js";
 
 const ANA = { id: "a", vote: 10 };
 const BEN = { id: "b", vote: -5 };
@@ -17,27 +17,27 @@ function fake(overrides = {}) {
   return { client, calls };
 }
 
-test("rerequest resets the votes, mentions the reviewers, then flags them", async () => {
+test("requestReview resets the votes, mentions the reviewers, then flags them", async () => {
   const { client, calls } = fake();
 
-  await rerequest(client, [ANA, BEN]);
+  await requestReview(client, [ANA, BEN]);
 
   assert.deepEqual(calls, [["resetVotes", ["a", "b"]], ["mention", ["a", "b"], { again: true }], ["flag", "a"], ["flag", "b"]]);
 });
 
-test("rerequest resets only the votes of reviewers who voted", async () => {
+test("requestReview resets only the votes of reviewers who voted", async () => {
   const { client, calls } = fake();
 
-  await rerequest(client, [ANA, CHLOE]);
+  await requestReview(client, [ANA, CHLOE]);
 
   assert.deepEqual(calls, [["resetVotes", ["a"]], ["mention", ["a", "c"], { again: true }], ["flag", "a"], ["flag", "c"]]);
 });
 
-test("rerequest asks a reviewer who never voted without resetting anything", async () => {
+test("requestReview asks a reviewer who never voted without resetting anything", async () => {
   const { client, calls } = fake();
 
-  await rerequest(client, [CHLOE]);
-  await rerequest(client, [{ ...CHLOE, isFlagged: true }]);
+  await requestReview(client, [CHLOE]);
+  await requestReview(client, [{ ...CHLOE, isFlagged: true }]);
 
   assert.deepEqual(calls, [
     ["mention", ["c"], { again: false }], ["flag", "c"],
@@ -45,40 +45,40 @@ test("rerequest asks a reviewer who never voted without resetting anything", asy
   ]);
 });
 
-test("rerequest does not comment when the reset fails", async () => {
+test("requestReview does not comment when the reset fails", async () => {
   const { client, calls } = fake({ resetVotes: async () => { throw new Error("Not allowed."); } });
 
-  await assert.rejects(rerequest(client, [ANA]), { message: "Not allowed." });
+  await assert.rejects(requestReview(client, [ANA]), { message: "Not allowed." });
   assert.deepEqual(calls, []);
 });
 
-test("rerequest says what happened when only the comment fails", async () => {
+test("requestReview says what happened when only the comment fails", async () => {
   const cause = new Error("Comments are locked.");
   const { client, calls } = fake({ mention: async () => { throw cause; } });
 
-  await assert.rejects(rerequest(client, [ANA]), {
+  await assert.rejects(requestReview(client, [ANA]), {
     message: "The vote was reset, but the comment that notifies the reviewer failed: Comments are locked.", cause,
   });
-  await assert.rejects(rerequest(client, [ANA, BEN]), {
+  await assert.rejects(requestReview(client, [ANA, BEN]), {
     message: "The votes were reset, but the comment that notifies the reviewers failed: Comments are locked.",
   });
-  await assert.rejects(rerequest(client, [ANA, CHLOE]), {
+  await assert.rejects(requestReview(client, [ANA, CHLOE]), {
     message: "The vote was reset, but the comment that notifies the reviewers failed: Comments are locked.",
   });
-  await assert.rejects(rerequest(client, [CHLOE]), {
+  await assert.rejects(requestReview(client, [CHLOE]), {
     message: "The comment that notifies the reviewer failed: Comments are locked.",
   });
   assert.deepEqual(calls.filter(([name]) => name === "flag"), []);
 });
 
-test("rerequest says the comment was posted when the reviewer cannot be flagged", async () => {
+test("requestReview says the comment was posted when the reviewer cannot be flagged", async () => {
   const cause = new Error("Not allowed.");
   const { client } = fake({ flag: async () => { throw cause; } });
 
-  await assert.rejects(rerequest(client, [CHLOE]), {
+  await assert.rejects(requestReview(client, [CHLOE]), {
     message: "The comment was posted, but the reviewer could not be shown as requested: Not allowed.", cause,
   });
-  await assert.rejects(rerequest(client, [ANA, CHLOE]), {
+  await assert.rejects(requestReview(client, [ANA, CHLOE]), {
     message: "The comment was posted, but the reviewers could not be shown as requested: Not allowed.",
   });
 });

@@ -79,11 +79,11 @@ suite("release simulation", { concurrency: true }, () => {
     const hosted = { release: null, assets: new Map() };
     const marketplace = { versions: new Map([["0.0.9", Buffer.alloc(0)]]), events: [], status: "success" };
     const run = simulatedServices(project, hosted, marketplace);
-    const workflow = createReleaseWorkflow({ host: new GitHubReleaseHost(run, "dblock/ado-rerequest-review") });
+    const workflow = createReleaseWorkflow({ host: new GitHubReleaseHost(run, "dblock/ado-request-review") });
     const options = { ...project.options, run, env: { ...project.options.env, MARKETPLACE_TOKEN: "test-token" } };
 
     const built = await prepare(workflow, options);
-    const name = "dblock.rerequest-review-v0.1.0.zip";
+    const name = "dblock.request-review-v0.1.0.zip";
     assert.equal(built.state.artifacts[0].filename, name);
     const prepared = await readFile(path.join(project.artifacts, name));
     assert.deepEqual([...marketplace.versions.keys()], ["0.0.9"]);
@@ -122,7 +122,7 @@ suite("release simulation", { concurrency: true }, () => {
     const hosted = { release: null, assets: new Map() };
     const marketplace = { versions: new Map(), events: [], status: "error" };
     const run = simulatedServices(project, hosted, marketplace);
-    const workflow = createReleaseWorkflow({ host: new GitHubReleaseHost(run, "dblock/ado-rerequest-review") });
+    const workflow = createReleaseWorkflow({ host: new GitHubReleaseHost(run, "dblock/ado-request-review") });
     const options = { ...project.options, run, env: { ...project.options.env, MARKETPLACE_TOKEN: "test-token" } };
     const built = await prepare(workflow, options);
     const publish = () => release(workflow, { ...options, env: { ...built.runtime.env, MARKETPLACE_TOKEN: "test-token" } });
@@ -136,6 +136,6 @@ suite("release simulation", { concurrency: true }, () => {
     assert.equal((await publish()).verification, "verified");
     assert.deepEqual(marketplace.events, ["untagged"]);
     assert.equal(hosted.release.tag_name, "v0.1.0");
-    assert.deepEqual(hosted.assets.get("dblock.rerequest-review-v0.1.0.zip"), marketplace.versions.get("0.1.0"));
+    assert.deepEqual(hosted.assets.get("dblock.request-review-v0.1.0.zip"), marketplace.versions.get("0.1.0"));
   });
 });

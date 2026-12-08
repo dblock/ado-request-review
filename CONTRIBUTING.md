@@ -21,7 +21,7 @@ npm run test:package
 - `npm run lint` checks JavaScript, YAML, and Markdown. Markdown paragraphs stay on one line, headings use title case, and spelling is checked against `.spellcheck.txt`. Add a word there only when it is correct.
 - `npm run build` bundles the tab into `dist/`.
 - `npm run logo` renders `assets/logo.png` from `assets/logo.svg`. Run it after editing the SVG and commit both files.
-- `npm run package` builds `out/dblock.rerequest-review-<version>.vsix`.
+- `npm run package` builds `out/dblock.request-review-<version>.vsix`.
 - `npm run package:unpacked` also extracts that archive into `out/vsix`. The release zips those files.
 - `npm run test:release` runs a whole release in a temporary copy of the project, against a local Git remote, with GitHub and the Marketplace simulated. Run it when changing `npr.config.js`, `scripts/`, the manifest, or the release workflow.
 - `npm run test:package` builds an archive in a temporary directory and checks its contents. Set `PACKAGE_ARCHIVE` to check an existing archive instead. An empty value means unset.
@@ -48,7 +48,7 @@ To check notifications against a real organization, post the comment and read th
 - Pull requests are merged by rebasing. Squash merges and merge commits are disabled.
 - Update a pushed branch only with `git push --force-with-lease`, and never rewrite another contributor's branch.
 - Update README, DESIGN, and the other documents when behavior changes.
-- Add a line to [CHANGELOG](CHANGELOG.md) above `Your contribution here.` for features, improvements, and fixes, in the form `- [#123](https://github.com/dblock/ado-rerequest-review/pull/123): Description - [@username](https://github.com/username).`
+- Add a line to [CHANGELOG](CHANGELOG.md) above `Your contribution here.` for features, improvements, and fixes, in the form `- [#123](https://github.com/dblock/ado-request-review/pull/123): Description - [@username](https://github.com/username).`
 - Keep the version in `package.json` and `vss-extension.json` the same. See [RELEASING](RELEASING.md) for releases.
 
 ## Continuous Integration

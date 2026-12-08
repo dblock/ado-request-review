@@ -8,7 +8,7 @@ const manifest = require.resolve("tfx-cli/package.json");
 export const tfx = path.join(path.dirname(manifest), require(manifest).bin.tfx);
 
 const publisher = "dblock";
-const extension = "rerequest-review";
+const extension = "request-review";
 const wait = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
 
 /**

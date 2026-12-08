@@ -58,7 +58,7 @@ The tab builds the whole list again whenever the pull request is loaded. Buildin
 - `src/context.js` finds the pull request and the API address.
 - `src/client.js` makes the five REST calls and turns failures into messages.
 - `src/reviewers-model.js` decides who can be asked, finds requests in comments, and describes each reviewer.
-- `src/rerequest.js` resets votes, posts the comment, and flags the reviewers.
+- `src/request.js` resets votes, posts the comment, and flags the reviewers.
 - `src/app.js` renders the tab and handles the buttons.
 - `scripts/build.js` bundles the entry point into `dist/` with esbuild, and `scripts/package.js` builds the `.vsix` archive with `tfx-cli`.
 - `assets/` holds the logo and `demo.gif`, the recording in README. See [Logo](#logo).

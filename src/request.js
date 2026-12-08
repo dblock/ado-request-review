@@ -5,7 +5,7 @@
  * @param {Array<{ id: string, vote: number, isFlagged?: boolean }>} reviewers The reviewers to ask.
  * @returns {Promise<void>}
  */
-export async function rerequest(client, reviewers) {
+export async function requestReview(client, reviewers) {
   const ids = reviewers.map((reviewer) => reviewer.id);
   const voted = reviewers.filter((reviewer) => reviewer.vote !== 0).map((reviewer) => reviewer.id);
   const who = ids.length === 1 ? "the reviewer" : "the reviewers";

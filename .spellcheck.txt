@@ -1,6 +1,5 @@
 dblock
 esbuild
-rerequest
 SVG
 tfx
 tinybench

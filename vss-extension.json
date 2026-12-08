@@ -1,10 +1,10 @@
 {
   "manifestVersion": 1,
-  "id": "rerequest-review",
+  "id": "request-review",
   "publisher": "dblock",
   "version": "0.1.0",
-  "name": "Re-Request Review",
-  "description": "Adds a Reviewers tab to pull requests for re-requesting a review.",
+  "name": "Request Review",
+  "description": "Adds a Reviewers tab to pull requests for requesting a review from a specific reviewer.",
   "public": false,
   "icons": { "default": "assets/logo.png" },
   "categories": ["Azure Repos"],
@@ -16,12 +16,12 @@
     "license": { "path": "LICENSE" }
   },
   "links": {
-    "repository": { "uri": "https://github.com/dblock/ado-rerequest-review" },
-    "issues": { "uri": "https://github.com/dblock/ado-rerequest-review/issues" }
+    "repository": { "uri": "https://github.com/dblock/ado-request-review" },
+    "issues": { "uri": "https://github.com/dblock/ado-request-review/issues" }
   },
   "repository": {
     "type": "git",
-    "uri": "https://github.com/dblock/ado-rerequest-review"
+    "uri": "https://github.com/dblock/ado-request-review"
   },
   "contributions": [
     {
