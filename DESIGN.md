@@ -2,22 +2,33 @@
 
 ## Purpose
 
-GitHub lets a pull request author re-request a review from someone who already reviewed. Azure DevOps has no such button. This extension adds a Reviewers tab to pull requests where anyone who can contribute to the pull request can re-request a review.
+GitHub shows suggested reviewers, lets a pull request author request a review from one of them, and re-request it from someone who already reviewed. Azure DevOps has no such buttons, so a pull request with many reviewers can sit with nobody asked in particular. This extension adds a Reviewers tab to pull requests where anyone who can contribute to the pull request can request or re-request a review from one person.
 
 ## Placement
 
 Azure DevOps offers extensions two places on the pull request page: a tab (`ms.vss-code-web.pr-tabs`) and the actions menu (`ms.vss-code-web.pull-request-action-menu`). There is no extension point in the reviewers sidebar, so a button next to each reviewer there is not possible. The extension contributes one tab, named Reviewers, which has room for one button per reviewer.
 
-## Re-Requesting a Review
+## Reviewer States
 
-Re-requesting a review does two things.
+Every individual reviewer is in one of three states.
 
-1. It resets the reviewer's vote with `PATCH /_apis/git/repositories/{repository}/pullRequests/{pullRequest}/reviewers` and a body that lists reviewer IDs. Azure DevOps allows this for any identity with the Contribute to pull requests permission and records it in the pull request as a vote reset.
-2. It posts one comment on the pull request that mentions the reviewers as `@<identity ID>`, so Azure DevOps notifies them the way it notifies anyone who is mentioned. The comment's thread is created closed, so it does not count as an unresolved comment under a comment resolution policy. The email comes from the built-in mention notification of Azure DevOps. Its notification logs show one email for a mention, also when people mention themselves, and none from the subscription for new pull request comments. The mention is therefore what notifies the reviewer, and a comment without one would not.
+- **Suggested**: no vote and no flag. Azure DevOps lists the person as a reviewer, but nobody asked them in particular.
+- **Review requested**: no vote and the reviewer flag (`isFlagged`) is set. Azure DevOps keeps the flag until the reviewer votes, then removes it, so the state ends by itself.
+- **Voted**: the vote is shown.
 
-Asking several reviewers at once makes one reset call and one comment. If the reset fails, no comment is posted. If the comment fails, the error says that the votes were already reset. The tab reloads the reviewers after every attempt, so it shows what Azure DevOps has.
+The flag is what makes a reviewer requested. Who asked and when comes from the pull request's comments: the tab reads the threads and keeps the latest comment in this extension's wording that mentions the reviewer. A flagged reviewer without such a comment is shown as requested without a name or date. A comment without the flag does not count, because a vote that came after it ended the request.
 
-Only individuals who have voted can be asked again. Teams and groups are listed but cannot be asked again, and nothing can be re-requested on a completed or abandoned pull request. [README](README.md) describes this for users, with the limitations.
+## Requesting a Review
+
+Requesting a review does up to three things, in this order.
+
+1. For reviewers who voted, it resets the votes with `PATCH /_apis/git/repositories/{repository}/pullRequests/{pullRequest}/reviewers` and a body that lists reviewer IDs. Azure DevOps allows this for any identity with the Contribute to pull requests permission and records it in the pull request as a vote reset. This call ignores `isFlagged`.
+2. It posts one comment on the pull request that mentions the reviewers as `@<identity ID>`, so Azure DevOps notifies them the way it notifies anyone who is mentioned. The comment says "again" when any of them voted or was already requested. The comment's thread is created closed, so it does not count as an unresolved comment under a comment resolution policy. The email comes from the built-in mention notification of Azure DevOps. Its notification logs show one email for a mention, also when people mention themselves, and none from the subscription for new pull request comments. The mention is therefore what notifies the reviewer, and a comment without one would not.
+3. It flags each reviewer with `PATCH .../reviewers/{reviewer}` and `{ "isFlagged": true }`, which leaves the vote alone. The flag comes last, so a reviewer is never shown as requested without having been notified.
+
+Asking several reviewers at once makes one reset call, one comment, and one flag call per reviewer. If the reset fails, no comment is posted. If the comment or a flag fails, the error says what was already done. The tab reloads the reviewers and comments after every attempt, so it shows what Azure DevOps has. The button stays after a request and works as a reminder.
+
+Any individual reviewer can be asked. Teams and groups are listed but cannot be asked, and nothing can be requested on a completed or abandoned pull request. People who are not reviewers yet are not suggested. [README](README.md) describes this for users, with the limitations.
 
 ## Finding the Pull Request
 
@@ -32,7 +43,8 @@ The tab builds the whole list again whenever the pull request is loaded. Buildin
 ## Non-Goals
 
 - A button in the reviewers sidebar.
-- Re-requesting a review from a team or group.
+- Requesting a review from a team or group.
+- Suggesting people who are not reviewers of the pull request yet.
 - Changing required reviewers or branch policies.
 - Scheduled reminders.
 - Custom notification messages.
@@ -44,9 +56,9 @@ The tab builds the whole list again whenever the pull request is loaded. Buildin
 - `src/reviewers.html` and `src/reviewers.js` are the tab's page and its entry point. The entry point only connects the SDK and the document to `src/main.js`.
 - `src/main.js` connects the modules below. They take the SDK, the document, and `fetch` as arguments, so `node --test` covers them with fakes and no browser.
 - `src/context.js` finds the pull request and the API address.
-- `src/client.js` makes the three REST calls and turns failures into messages.
-- `src/reviewers-model.js` decides who can be asked again and describes votes.
-- `src/rerequest.js` resets votes and then posts the comment.
+- `src/client.js` makes the five REST calls and turns failures into messages.
+- `src/reviewers-model.js` decides who can be asked, finds requests in comments, and describes each reviewer.
+- `src/rerequest.js` resets votes, posts the comment, and flags the reviewers.
 - `src/app.js` renders the tab and handles the buttons.
 - `scripts/build.js` bundles the entry point into `dist/` with esbuild, and `scripts/package.js` builds the `.vsix` archive with `tfx-cli`.
 - `assets/` holds the logo and `demo.gif`, the recording in README. See [Logo](#logo).

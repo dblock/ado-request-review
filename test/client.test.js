@@ -59,6 +59,34 @@ test("mention posts one resolved comment that mentions every reviewer", async ()
   });
 });
 
+test("mention leaves out \"again\" for a first request", async () => {
+  const { client, requests } = setup(Response.json({ id: 7 }));
+
+  await client.mention(["a"], { again: false });
+
+  assert.equal(JSON.parse(requests[0].body).comments[0].content, "@<a> Please review this pull request.");
+});
+
+test("getThreads reads the pull request's comment threads", async () => {
+  const { client, requests } = setup(Response.json({ value: [{ id: 1 }], count: 1 }), Response.json({}));
+
+  assert.deepEqual(await client.getThreads(), [{ id: 1 }]);
+  assert.deepEqual(await client.getThreads(), []);
+
+  assert.equal(requests[0].url, `${ROOT}/threads?api-version=7.1`);
+  assert.equal(requests[0].method, "GET");
+});
+
+test("flag patches one reviewer without a vote", async () => {
+  const { client, requests } = setup(Response.json({ id: "a b", isFlagged: true }));
+
+  await client.flag("a b");
+
+  assert.equal(requests[0].url, `${ROOT}/reviewers/a%20b?api-version=7.1`);
+  assert.equal(requests[0].method, "PATCH");
+  assert.deepEqual(JSON.parse(requests[0].body), { isFlagged: true });
+});
+
 test("a failed call reports the message from Azure DevOps", async () => {
   const { client } = setup(Response.json({ message: "TF401027: You need the Git 'PullRequestContribute' permission." }, { status: 403 }));
 

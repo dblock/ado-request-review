@@ -30,13 +30,15 @@ test("main connects to the host and shows the pull request's reviewers", async (
   const requests = [];
   const fetch = async (url, options) => {
     requests.push([options.method, url, options.headers.Authorization]);
+    if (url.includes("/threads?")) return Response.json({ value: [] });
     return Response.json({ status: "active", reviewers: [{ id: "a", displayName: "Ana Ruiz", vote: 10 }] });
   };
 
   await main({ sdk, document, fetch });
 
   assert.deepEqual(calls, [["init", { loaded: false }], ["ready"], ["notifyLoadSucceeded"]]);
-  assert.deepEqual(requests, [["GET", "https://dev.azure.com/example/project-1/_apis/git/repositories/repo-1/pullRequests/42?api-version=7.1", "Bearer token-1"]]);
+  const pullRequest = "https://dev.azure.com/example/project-1/_apis/git/repositories/repo-1/pullRequests/42";
+  assert.deepEqual(requests, [["GET", `${pullRequest}?api-version=7.1`, "Bearer token-1"], ["GET", `${pullRequest}/threads?api-version=7.1`, "Bearer token-1"]]);
   assert.equal(root.querySelector(".name").textContent, "Ana Ruiz");
   assert.equal(root.querySelector("button").textContent, "Re-request review");
 });

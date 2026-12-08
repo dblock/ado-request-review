@@ -53,6 +53,16 @@ export function createClient({ fetch, baseUrl, project, repository, pullRequestI
     /** Gets the pull request with its reviewers. */
     getPullRequest: () => call("GET", ""),
 
+    /** Gets the pull request's comment threads. */
+    getThreads: async () => (await call("GET", "/threads")).value ?? [],
+
+    /**
+     * Flags a reviewer, which Azure DevOps keeps until the reviewer votes.
+     *
+     * @param {string} reviewerId The reviewer's identity ID.
+     */
+    flag: (reviewerId) => call("PATCH", `/reviewers/${encodeURIComponent(reviewerId)}`, { isFlagged: true }),
+
     /**
      * Resets the votes of the given reviewers.
      *
@@ -64,12 +74,13 @@ export function createClient({ fetch, baseUrl, project, repository, pullRequestI
      * Posts one resolved comment that mentions the given reviewers.
      *
      * @param {string[]} reviewerIds The reviewers' identity IDs.
+     * @param {{ again?: boolean }} [options] Whether any of them was asked before.
      */
-    mention: (reviewerIds) => call("POST", "/threads", {
+    mention: (reviewerIds, { again = true } = {}) => call("POST", "/threads", {
       comments: [{
         parentCommentId: 0,
         commentType: "text",
-        content: `${reviewerIds.map((id) => `@<${id}>`).join(" ")} Please review this pull request again.`,
+        content: `${reviewerIds.map((id) => `@<${id}>`).join(" ")} Please review this pull request${again ? " again" : ""}.`,
       }],
       status: "closed",
     }),
