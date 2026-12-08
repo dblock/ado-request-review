@@ -15,6 +15,8 @@
     "package": "node scripts/package.js",
     "package:unpacked": "node scripts/package.js --unpacked",
     "logo": "node scripts/render-logo.js",
+    "bench": "node bench/bench.js",
+    "bench:quick": "node bench/bench.js --quick",
     "test:package": "node --test \"test/package/*.test.js\"",
     "test:release": "node --test \"test/release/*.test.js\""
   },
@@ -40,6 +42,7 @@
     "happy-dom": "21.0.4",
     "npm-package-release": "0.6.0",
     "tfx-cli": "0.24.2",
+    "tinybench": "6.2.5",
     "yauzl": "3.4.0"
   },
   "repository": {

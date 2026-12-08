@@ -69,4 +69,4 @@ The logo is a blue arrow circling a green check mark on a white tile: an approva
 
 ## Dependencies
 
-The only runtime dependency is `azure-devops-extension-sdk`, for the host handshake, the access token, and the theme. REST calls use `fetch` directly instead of `azure-devops-extension-api`, because the extension makes few calls and the client library would be most of the bundle. Tests use `happy-dom` for a real DOM. It was chosen over `jsdom` because it supports the oldest Node this project develops on.
+The only runtime dependency is `azure-devops-extension-sdk`, for the host handshake, the access token, and the theme. REST calls use `fetch` directly instead of `azure-devops-extension-api`, because the extension makes few calls and the client library would be most of the bundle. Benchmarks use `tinybench` instead of hand-written timers, for warm-up and statistics. Tests use `happy-dom` for a real DOM. It was chosen over `jsdom` because it supports the oldest Node this project develops on.

@@ -6,6 +6,6 @@ export default [
   { ignores: ["coverage/**", "dist/**", "out/**"] },
   { ...js.configs.recommended, files: ["**/*.js"] },
   { files: ["src/**/*.js"], languageOptions: { globals: globals.browser } },
-  { files: ["scripts/**/*.js", "test/**/*.js", "*.js"], languageOptions: { globals: globals.node } },
+  { files: ["bench/**/*.js", "scripts/**/*.js", "test/**/*.js", "*.js"], languageOptions: { globals: globals.node } },
   ...yml.configs["flat/recommended"],
 ];
