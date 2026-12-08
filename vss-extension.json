@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "name": "Request Review",
   "description": "Adds a Reviewers tab to pull requests for requesting a review from a specific reviewer.",
-  "public": false,
+  "public": true,
   "icons": { "default": "assets/logo.png" },
   "categories": ["Azure Repos"],
   "tags": ["pull request", "code review", "reviewers"],

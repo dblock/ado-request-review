@@ -16,6 +16,10 @@ test("the extension requests only the scope it needs", () => {
   assert.deepEqual(manifest.scopes, ["vso.code_write"]);
 });
 
+test("the extension is listed publicly", () => {
+  assert.equal(manifest.public, true);
+});
+
 test("the extension icon is the rendered logo", () => {
   assert.deepEqual(manifest.icons, { default: "assets/logo.png" });
   assert.ok(existsSync(path.join(root, "assets", "logo.png")));

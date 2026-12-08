@@ -49,16 +49,17 @@ The workflow has no stored secret. It signs in to Microsoft Entra with GitHub's 
 
 The workflow cannot run until all of this exists. Each item needs authorization from the maintainer.
 
+The manifest sets `"public": true`, so a release is listed for everyone. The Marketplace requires a verified publisher for that.
+
 - A Microsoft Entra application with a federated credential for this repository and the `release` environment. Its subject is `repo:dblock/ado-request-review:environment:release`.
 - That application's service principal as a member of the `dblock` Marketplace publisher, with permission to publish.
 - A `release` environment in this repository, limited to `master`, with the variables `AZURE_CLIENT_ID` and `AZURE_TENANT_ID`.
 - A branch ruleset that lets the workflow push to `master`. The pull request rule must be removed. The rules against force pushes and deletion stay. This lets every writer push to `master`, not only the workflow. Ordinary development still goes through pull requests.
-- `"public": true` in `vss-extension.json` for a public listing. The Marketplace requires a verified publisher for that.
 
 ## Test a Build Privately
 
-A private build can be shared with one organization without a release. Give it a version below the next release, such as `0.0.7`, so it never takes a release version.
+A private build can be shared with one organization without a release. Give it a version below the next release, such as `0.0.7`, so it never takes a release version. Override `public` too, or the build is listed for everyone.
 
 ```sh
-npx tfx extension publish --manifest-globs vss-extension.json --override '{"version":"0.0.7"}' --auth-type pat --token <token> --no-prompt
+npx tfx extension publish --manifest-globs vss-extension.json --override '{"version":"0.0.7","public":false}' --auth-type pat --token <token> --no-prompt
 ```
