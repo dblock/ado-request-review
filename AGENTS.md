@@ -38,6 +38,7 @@ Keep `npm run bench` working when the tab changes. For a change made for speed, 
 - Every workflow caches npm downloads and cancels superseded pull request runs. Keep both.
 - Keep the oldest supported Node and the current one in the Test and Package matrices, and keep validating the real archive on both.
 - The release simulation runs once, on the Node version the Release workflow uses. Change both together.
+- The release tests run at the same time, each in its own copy of the project. Keep new release tests independent of each other.
 
 ## Pull Requests
 

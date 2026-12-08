@@ -3,7 +3,7 @@ import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import { appendFile, readFile, symlink } from "node:fs/promises";
 import path from "node:path";
-import { test } from "node:test";
+import { suite, test } from "node:test";
 import { promisify } from "node:util";
 import { GitHubReleaseHost, prepare, release } from "npm-package-release";
 import { ReleaseTestProject } from "npm-package-release/testing";
@@ -72,67 +72,70 @@ function simulatedServices(project, hosted, marketplace) {
   };
 }
 
-test("a release publishes one validated archive to the Marketplace and GitHub, then starts the next version", async (t) => {
-  const project = await fixture(t);
-  const hosted = { release: null, assets: new Map() };
-  const marketplace = { versions: new Map([["0.0.9", Buffer.alloc(0)]]), events: [], status: "success" };
-  const run = simulatedServices(project, hosted, marketplace);
-  const workflow = createReleaseWorkflow({ host: new GitHubReleaseHost(run, "dblock/ado-rerequest-review") });
-  const options = { ...project.options, run, env: { ...project.options.env, MARKETPLACE_TOKEN: "test-token" } };
+// The two releases share nothing, so they run at the same time.
+suite("release simulation", { concurrency: true }, () => {
+  test("a release publishes one validated archive to the Marketplace and GitHub, then starts the next version", async (t) => {
+    const project = await fixture(t);
+    const hosted = { release: null, assets: new Map() };
+    const marketplace = { versions: new Map([["0.0.9", Buffer.alloc(0)]]), events: [], status: "success" };
+    const run = simulatedServices(project, hosted, marketplace);
+    const workflow = createReleaseWorkflow({ host: new GitHubReleaseHost(run, "dblock/ado-rerequest-review") });
+    const options = { ...project.options, run, env: { ...project.options.env, MARKETPLACE_TOKEN: "test-token" } };
 
-  const built = await prepare(workflow, options);
-  const name = "dblock.rerequest-review-v0.1.0.zip";
-  assert.equal(built.state.artifacts[0].filename, name);
-  const prepared = await readFile(path.join(project.artifacts, name));
-  assert.deepEqual([...marketplace.versions.keys()], ["0.0.9"]);
+    const built = await prepare(workflow, options);
+    const name = "dblock.rerequest-review-v0.1.0.zip";
+    assert.equal(built.state.artifacts[0].filename, name);
+    const prepared = await readFile(path.join(project.artifacts, name));
+    assert.deepEqual([...marketplace.versions.keys()], ["0.0.9"]);
 
-  const result = await release(workflow, { ...options, env: { ...built.runtime.env, MARKETPLACE_TOKEN: "test-token" } });
-  assert.equal(result.verification, "verified");
+    const result = await release(workflow, { ...options, env: { ...built.runtime.env, MARKETPLACE_TOKEN: "test-token" } });
+    assert.equal(result.verification, "verified");
 
-  // The Marketplace and GitHub have the exact archive that was validated, published before the tag.
-  assert.deepEqual(marketplace.events, ["untagged"]);
-  assert.deepEqual(marketplace.versions.get("0.1.0"), prepared);
-  assert.equal(hosted.release.tag_name, "v0.1.0");
-  assert.deepEqual([...hosted.assets.keys()], [name]);
-  assert.deepEqual(hosted.assets.get(name), prepared);
-  assert.match(hosted.release.body, /Added the Reviewers tab/);
-  assert.doesNotMatch(hosted.release.body, /Your contribution here/);
+    // The Marketplace and GitHub have the exact archive that was validated, published before the tag.
+    assert.deepEqual(marketplace.events, ["untagged"]);
+    assert.deepEqual(marketplace.versions.get("0.1.0"), prepared);
+    assert.equal(hosted.release.tag_name, "v0.1.0");
+    assert.deepEqual([...hosted.assets.keys()], [name]);
+    assert.deepEqual(hosted.assets.get(name), prepared);
+    assert.match(hosted.release.body, /Added the Reviewers tab/);
+    assert.doesNotMatch(hosted.release.body, /Your contribution here/);
 
-  const files = await readArchive(path.join(project.artifacts, name));
-  assert.ok(files.get("extension.vsixmanifest").toString("utf8").includes(' Version="0.1.0"'));
-  assert.ok(files.has("dist/reviewers.js"));
+    const files = await readArchive(path.join(project.artifacts, name));
+    assert.ok(files.get("extension.vsixmanifest").toString("utf8").includes(' Version="0.1.0"'));
+    assert.ok(files.has("dist/reviewers.js"));
 
-  const tagged = (file) => project.remoteFile("v0.1.0", file);
-  assert.equal(JSON.parse(await tagged("package.json")).version, "0.1.0");
-  assert.equal(JSON.parse(await tagged("vss-extension.json")).version, "0.1.0");
-  assert.match(await tagged("CHANGELOG.md"), /^## 0\.1\.0 \(\d{4}\/\d{2}\/\d{2}\)$/m);
-  assert.doesNotMatch(await tagged("CHANGELOG.md"), /Your contribution here/);
+    const tagged = (file) => project.remoteFile("v0.1.0", file);
+    assert.equal(JSON.parse(await tagged("package.json")).version, "0.1.0");
+    assert.equal(JSON.parse(await tagged("vss-extension.json")).version, "0.1.0");
+    assert.match(await tagged("CHANGELOG.md"), /^## 0\.1\.0 \(\d{4}\/\d{2}\/\d{2}\)$/m);
+    assert.doesNotMatch(await tagged("CHANGELOG.md"), /Your contribution here/);
 
-  const next = (file) => project.remoteFile("master", file);
-  assert.equal(JSON.parse(await next("package.json")).version, "0.1.1");
-  assert.equal(JSON.parse(await next("package-lock.json")).version, "0.1.1");
-  assert.equal(JSON.parse(await next("vss-extension.json")).version, "0.1.1");
-  assert.match(await next("CHANGELOG.md"), /^## 0\.1\.1 \(Next\)\n\n- Your contribution here\.\n\n## 0\.1\.0 \(/m);
-});
+    const next = (file) => project.remoteFile("master", file);
+    assert.equal(JSON.parse(await next("package.json")).version, "0.1.1");
+    assert.equal(JSON.parse(await next("package-lock.json")).version, "0.1.1");
+    assert.equal(JSON.parse(await next("vss-extension.json")).version, "0.1.1");
+    assert.match(await next("CHANGELOG.md"), /^## 0\.1\.1 \(Next\)\n\n- Your contribution here\.\n\n## 0\.1\.0 \(/m);
+  });
 
-test("a release the Marketplace rejects is not tagged, and a retry does not upload it again", async (t) => {
-  const project = await fixture(t);
-  const hosted = { release: null, assets: new Map() };
-  const marketplace = { versions: new Map(), events: [], status: "error" };
-  const run = simulatedServices(project, hosted, marketplace);
-  const workflow = createReleaseWorkflow({ host: new GitHubReleaseHost(run, "dblock/ado-rerequest-review") });
-  const options = { ...project.options, run, env: { ...project.options.env, MARKETPLACE_TOKEN: "test-token" } };
-  const built = await prepare(workflow, options);
-  const publish = () => release(workflow, { ...options, env: { ...built.runtime.env, MARKETPLACE_TOKEN: "test-token" } });
+  test("a release the Marketplace rejects is not tagged, and a retry does not upload it again", async (t) => {
+    const project = await fixture(t);
+    const hosted = { release: null, assets: new Map() };
+    const marketplace = { versions: new Map(), events: [], status: "error" };
+    const run = simulatedServices(project, hosted, marketplace);
+    const workflow = createReleaseWorkflow({ host: new GitHubReleaseHost(run, "dblock/ado-rerequest-review") });
+    const options = { ...project.options, run, env: { ...project.options.env, MARKETPLACE_TOKEN: "test-token" } };
+    const built = await prepare(workflow, options);
+    const publish = () => release(workflow, { ...options, env: { ...built.runtime.env, MARKETPLACE_TOKEN: "test-token" } });
 
-  await assert.rejects(publish(), /The Marketplace rejected version 0\.1\.0: error\./);
-  assert.equal(await project.git("ls-remote", "--tags", project.remote), "");
-  assert.equal(JSON.parse(await project.remoteFile("master", "package.json")).version, "0.1.0");
-  assert.equal(hosted.release, null);
+    await assert.rejects(publish(), /The Marketplace rejected version 0\.1\.0: error\./);
+    assert.equal(await project.git("ls-remote", "--tags", project.remote), "");
+    assert.equal(JSON.parse(await project.remoteFile("master", "package.json")).version, "0.1.0");
+    assert.equal(hosted.release, null);
 
-  marketplace.status = "success";
-  assert.equal((await publish()).verification, "verified");
-  assert.deepEqual(marketplace.events, ["untagged"]);
-  assert.equal(hosted.release.tag_name, "v0.1.0");
-  assert.deepEqual(hosted.assets.get("dblock.rerequest-review-v0.1.0.zip"), marketplace.versions.get("0.1.0"));
+    marketplace.status = "success";
+    assert.equal((await publish()).verification, "verified");
+    assert.deepEqual(marketplace.events, ["untagged"]);
+    assert.equal(hosted.release.tag_name, "v0.1.0");
+    assert.deepEqual(hosted.assets.get("dblock.rerequest-review-v0.1.0.zip"), marketplace.versions.get("0.1.0"));
+  });
 });

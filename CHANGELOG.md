@@ -11,4 +11,5 @@
 - [#9](https://github.com/dblock/ado-rerequest-review/pull/9): Made re-requesting a review build the reviewer list once instead of twice - [@dblock](https://github.com/dblock).
 - [#10](https://github.com/dblock/ado-rerequest-review/pull/10): Ran the release simulation in CI once instead of on every Node version - [@dblock](https://github.com/dblock).
 - [#11](https://github.com/dblock/ado-rerequest-review/pull/11): Documented how Azure DevOps emails a reviewer about a re-request, and how to check it - [@dblock](https://github.com/dblock).
+- [#12](https://github.com/dblock/ado-rerequest-review/pull/12): Ran the two release simulations at the same time - [@dblock](https://github.com/dblock).
 - Your contribution here.
