@@ -189,3 +189,41 @@ test("reviewer names are shown as text, not markup", async () => {
   assert.equal(root.querySelector("img"), null);
   assert.equal(root.querySelector(".name").textContent, "<img src=x onerror=alert(1)>");
 });
+
+test("a running request keeps the list on screen, without messages and with every button disabled", async () => {
+  // The second comment waits until the test lets it finish.
+  let finish;
+  const mention = async (ids) => { if (ids[0] === "b") await new Promise((resolve) => { finish = resolve; }); };
+  const { app, root, buttons, text } = setup(active(ANA, BEN, CHLOE, TEAM), { mention });
+  await app.load();
+  await app.request([ANA]);
+  const idle = root.innerHTML;
+  const rows = [...root.querySelectorAll("li.reviewer")];
+  assert.deepEqual(text("[role=status]"), ["Review re-requested from Ana Ruiz."]);
+
+  const running = app.request([BEN]);
+  await new Promise((resolve) => setTimeout(resolve, 0));
+
+  assert.deepEqual(text(".message"), []);
+  assert.ok(buttons().length > 0 && buttons().every((button) => button.disabled));
+  assert.deepEqual([...root.querySelectorAll("li.reviewer")], rows);
+  // Apart from the message and the disabled buttons, nothing on screen changed.
+  for (const button of buttons()) button.disabled = false;
+  assert.equal(root.innerHTML, idle.replace(/<p class="message notice"[^>]*>[^<]*<\/p>/, ""));
+
+  finish();
+  await running;
+  assert.deepEqual(text("[role=status]"), ["Review re-requested from Ben Okafor."]);
+  assert.ok(buttons().every((button) => !button.disabled));
+});
+
+test("a request before the tab has loaded still shows the tab", async () => {
+  const { app, text, calls } = setup(active(ANA, BEN));
+
+  await app.request([ANA]);
+
+  assert.deepEqual(calls, [["resetVotes", ["a"]], ["mention", ["a"]]]);
+  assert.deepEqual(text("[role=status]"), ["Review re-requested from Ana Ruiz."]);
+  assert.deepEqual(text(".name"), ["Ana Ruiz", "Ben Okafor"]);
+});
+

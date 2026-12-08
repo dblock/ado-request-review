@@ -24,6 +24,8 @@ function list(names) {
  */
 export function createApp({ document, root, client }) {
   const state = { pullRequest: undefined, busy: false, notice: undefined, error: undefined };
+  // The messages and buttons of the last render, or nothing before the first one.
+  let rendered;
 
   function element(tag, { className, text, ...attributes } = {}, children = []) {
     const node = document.createElement(tag);
@@ -39,6 +41,7 @@ export function createApp({ document, root, client }) {
     if (description) node.setAttribute("aria-label", description);
     node.disabled = state.busy;
     node.addEventListener("click", () => request(reviewers));
+    rendered.buttons.push(node);
     return node;
   }
 
@@ -58,9 +61,11 @@ export function createApp({ document, root, client }) {
   }
 
   function render() {
+    rendered = { messages: [], buttons: [] };
     const children = [element("p", { className: "introduction", text: INTRODUCTION })];
-    if (state.error) children.push(element("p", { className: "message error", role: "alert", text: state.error }));
-    if (state.notice) children.push(element("p", { className: "message notice", role: "status", text: state.notice }));
+    if (state.error) rendered.messages.push(element("p", { className: "message error", role: "alert", text: state.error }));
+    if (state.notice) rendered.messages.push(element("p", { className: "message notice", role: "status", text: state.notice }));
+    children.push(...rendered.messages);
     if (state.pullRequest) {
       const reviewers = state.pullRequest.reviewers ?? [];
       if (reviewers.length === 0) {
@@ -76,6 +81,17 @@ export function createApp({ document, root, client }) {
       }
     }
     root.replaceChildren(...children);
+  }
+
+  /**
+   * Shows that a request is running: no messages, and every button disabled.
+   *
+   * The list on screen is already current, so this changes it in place instead of building it again.
+   */
+  function renderBusy() {
+    if (!rendered) return render();
+    for (const message of rendered.messages) message.remove();
+    for (const node of rendered.buttons) node.disabled = true;
   }
 
   async function refresh() {
@@ -105,7 +121,7 @@ export function createApp({ document, root, client }) {
   async function request(reviewers) {
     if (state.busy) return;
     Object.assign(state, { busy: true, notice: undefined, error: undefined });
-    render();
+    renderBusy();
     try {
       await rerequest(client, reviewers);
       state.notice = `Review re-requested from ${list(reviewers.map((reviewer) => reviewer.displayName))}.`;
