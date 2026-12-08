@@ -33,6 +33,12 @@ Run `npm test`, `npm run lint`, and `npm run test:package` before every commit a
 
 Keep `npm run bench` working when the tab changes. For a change made for speed, run it on the base and on the change, on the same idle machine, and report both sets of numbers in the pull request. Do not add time limits to tests or to CI, because runners vary.
 
+## Continuous Integration
+
+- Every workflow caches npm downloads and cancels superseded pull request runs. Keep both.
+- Keep the oldest supported Node and the current one in the Test and Package matrices, and keep validating the real archive on both.
+- The release simulation runs once, on the Node version the Release workflow uses. Change both together.
+
 ## Pull Requests
 
 - Work on a topic branch named `<username>/<topic>`, with one coherent commit per pull request. Stack dependent pull requests.
