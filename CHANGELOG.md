@@ -14,4 +14,5 @@
 - [#12](https://github.com/dblock/ado-request-review/pull/12): Ran the two release simulations at the same time - [@dblock](https://github.com/dblock).
 - [#13](https://github.com/dblock/ado-request-review/pull/13): Reviewers who have not voted are suggested, can be asked with Request review, and are then shown as requested - [@dblock](https://github.com/dblock).
 - [#14](https://github.com/dblock/ado-request-review/pull/14): Renamed the project to ado-request-review and the extension to Request Review - [@dblock](https://github.com/dblock).
+- [#16](https://github.com/dblock/ado-request-review/pull/16): Recorded the demo again, requesting a review from a suggested reviewer - [@dblock](https://github.com/dblock).
 - Your contribution here.

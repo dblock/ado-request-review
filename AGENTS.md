@@ -7,7 +7,7 @@ Read [CONTRIBUTING](CONTRIBUTING.md) and [DESIGN](DESIGN.md) before changing any
 - `vss-extension.json` is the extension manifest.
 - `src/` is the tab that runs in the browser. `scripts/` builds and packages it.
 - `assets/logo.svg` is the logo source. `assets/logo.png` is rendered from it with `npm run logo` and is the extension icon. Change the SVG, never the PNG.
-- `assets/demo.gif` is a screen recording of the extension in a real Azure DevOps organization. The manifest packages it, because the Marketplace listing shows it.
+- `assets/demo.gif` is a screen recording of the extension in a real Azure DevOps organization, with the organization, project, and people replaced by test names. The manifest packages it, because the Marketplace listing shows it.
 - `npm run build` writes `dist/overview.md`, the Marketplace listing page, from README. Every image README shows below its badges must be an addressable file in `vss-extension.json`, or the listing shows a broken image. Record it again when the tab changes how it looks or behaves.
 - `test/*.test.js` are unit tests, one file per module, and `test/package/` checks the built `.vsix` archive.
 - `bench/` holds the benchmarks. `bench/fixtures.js` generates pull requests from a seed.

@@ -24,7 +24,7 @@ It works with Azure DevOps Services. Azure DevOps Server is not supported.
 
 Open a pull request and select the Reviewers tab. It lists every reviewer and where they stand.
 
-<img src="assets/demo.gif" alt="Demo: selecting Re-request review on the Reviewers tab resets the reviewer's vote and posts a comment that mentions them" width="900">
+<img src="assets/demo.gif" alt="Demo: selecting Request review next to a suggested reviewer on the Reviewers tab shows them as requested and posts a comment that mentions them" width="900">
 
 | Row Says | Meaning | Button |
 | --- | --- | --- |
