@@ -12,7 +12,7 @@
   "targets": [{ "id": "Microsoft.VisualStudio.Services" }],
   "scopes": ["vso.code_write"],
   "content": {
-    "details": { "path": "README.md" },
+    "details": { "path": "dist/overview.md" },
     "license": { "path": "LICENSE" }
   },
   "links": {
@@ -34,5 +34,8 @@
       }
     }
   ],
-  "files": [{ "path": "dist", "addressable": true }]
+  "files": [
+    { "path": "dist", "addressable": true },
+    { "path": "assets/demo.gif", "addressable": true }
+  ]
 }

@@ -41,7 +41,7 @@ test("the packaged extension contains the manifest, the tab, and its documentati
   assert.equal(path.basename(archive), `dblock.rerequest-review-${version}.vsix`);
 
   const files = await readArchive(archive);
-  for (const name of ["extension.vsixmanifest", "extension.vsomanifest", "dist/reviewers.html", "dist/reviewers.css", "dist/reviewers.js", "assets/logo.png", "README.md", "LICENSE"]) {
+  for (const name of ["extension.vsixmanifest", "extension.vsomanifest", "dist/reviewers.html", "dist/reviewers.css", "dist/reviewers.js", "dist/overview.md", "assets/logo.png", "assets/demo.gif", "LICENSE"]) {
     assert.ok(files.has(name), `${name} is missing from the archive.`);
   }
   assert.deepEqual([...files.keys()].filter((name) => /^(src|test|scripts|node_modules)\//.test(name)), []);
@@ -54,6 +54,7 @@ test("the packaged extension contains the manifest, the tab, and its documentati
 
   assert.match(vsix, /<Asset Type="Microsoft\.VisualStudio\.Services\.Icons\.Default" [^>]*Path="assets\/logo\.png"/);
   assert.deepEqual(files.get("assets/logo.png"), await readFile(path.join(root, "assets", "logo.png")));
+  assert.match(vsix, /<Asset Type="assets\/demo\.gif" [^>]*Path="assets\/demo\.gif" Addressable="true"/);
 
   const vso = JSON.parse(files.get("extension.vsomanifest").toString("utf8"));
   assert.deepEqual(vso.scopes, ["vso.code_write"]);
