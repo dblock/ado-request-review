@@ -46,7 +46,9 @@ export function createClient({ fetch, baseUrl, project, repository, pullRequestI
     }
     // Azure DevOps answers 203 with a sign-in page when the token is not accepted.
     if (!response.ok || response.status === 203) throw new Error(await describeFailure(response));
-    return response.status === 204 ? undefined : response.json();
+    if (response.status === 204) return undefined;
+    const text = await response.text();
+    return text ? JSON.parse(text) : undefined;
   }
 
   return {

@@ -46,6 +46,19 @@ test("resetVotes patches the reviewers with only their IDs", async () => {
   assert.deepEqual(JSON.parse(requests[0].body), [{ id: "a" }, { id: "b" }]);
 });
 
+test("resetVotes accepts an empty successful response with status 200", async () => {
+  const { client } = setup(new Response("", { status: 200 }));
+
+  assert.equal(await client.resetVotes(["a"]), undefined);
+});
+
+test("a successful call still rejects invalid JSON in a nonempty response", async () => {
+  const { client } = setup(new Response("<html>", { status: 200 }), new Response(" ", { status: 200 }));
+
+  await assert.rejects(client.resetVotes(["a"]), SyntaxError);
+  await assert.rejects(client.resetVotes(["a"]), SyntaxError);
+});
+
 test("mention posts one resolved comment that mentions every reviewer", async () => {
   const { client, requests } = setup(Response.json({ id: 7 }));
 

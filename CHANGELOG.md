@@ -4,6 +4,7 @@
 
 - [#19](https://github.com/dblock/ado-request-review/pull/19): Corrected the federated credential subject in RELEASING - [@dblock](https://github.com/dblock).
 - [#20](https://github.com/dblock/ado-request-review/pull/20): The release simulation test reads the project version, so it passes after a release - [@dblock](https://github.com/dblock).
+- [#22](https://github.com/dblock/ado-request-review/pull/22): Fixed requesting a review when the vote reset returns an empty successful response - [@dblock](https://github.com/dblock).
 - Your contribution here.
 
 ## 0.1.0 (2026/12/08)
