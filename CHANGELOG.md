@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 (Next)
+
+- Your contribution here.
+
 ## 0.1.1 (2026/12/16)
 
 - [#19](https://github.com/dblock/ado-request-review/pull/19): Corrected the federated credential subject in RELEASING - [@dblock](https://github.com/dblock).
