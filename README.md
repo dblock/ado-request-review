@@ -2,7 +2,7 @@
 
 # ado-request-review
 
-[![Test](https://github.com/dblock/ado-request-review/actions/workflows/test.yml/badge.svg)](https://github.com/dblock/ado-request-review/actions/workflows/test.yml) [![Lint](https://github.com/dblock/ado-request-review/actions/workflows/lint.yml/badge.svg)](https://github.com/dblock/ado-request-review/actions/workflows/lint.yml) [![Package](https://github.com/dblock/ado-request-review/actions/workflows/package.yml/badge.svg)](https://github.com/dblock/ado-request-review/actions/workflows/package.yml) [![Coverage Status](https://coveralls.io/repos/github/dblock/ado-request-review/badge.svg?branch=master)](https://coveralls.io/github/dblock/ado-request-review?branch=master)
+[![Test](https://github.com/dblock/ado-request-review/actions/workflows/test.yml/badge.svg)](https://github.com/dblock/ado-request-review/actions/workflows/test.yml) [![Lint](https://github.com/dblock/ado-request-review/actions/workflows/lint.yml/badge.svg)](https://github.com/dblock/ado-request-review/actions/workflows/lint.yml) [![Package](https://github.com/dblock/ado-request-review/actions/workflows/package.yml/badge.svg)](https://github.com/dblock/ado-request-review/actions/workflows/package.yml) [![Integration](https://github.com/dblock/ado-request-review/actions/workflows/integration.yml/badge.svg)](https://github.com/dblock/ado-request-review/actions/workflows/integration.yml) [![Coverage Status](https://coveralls.io/repos/github/dblock/ado-request-review/badge.svg?branch=master)](https://coveralls.io/github/dblock/ado-request-review?branch=master)
 
 An Azure DevOps extension that adds a Reviewers tab to pull requests for requesting a review from a specific reviewer, like the reviewers list on GitHub.
 

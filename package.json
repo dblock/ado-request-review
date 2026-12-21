@@ -17,6 +17,7 @@
     "logo": "node scripts/render-logo.js",
     "bench": "node bench/bench.js",
     "bench:quick": "node bench/bench.js --quick",
+    "test:integration": "node --test \"test/integration/*.test.js\"",
     "test:package": "node --test \"test/package/*.test.js\"",
     "test:release": "node --test \"test/release/*.test.js\""
   },
@@ -41,6 +42,7 @@
     "globals": "17.15.0",
     "happy-dom": "21.0.4",
     "npm-package-release": "0.6.0",
+    "playwright": "1.66.1",
     "tfx-cli": "0.24.2",
     "tinybench": "6.2.5",
     "yauzl": "3.4.0"

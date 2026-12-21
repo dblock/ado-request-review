@@ -41,6 +41,17 @@ Unit tests live in `test/*.test.js`. They pass a fake SDK and a fake `fetch`, an
 
 To check notifications against a real organization, post the comment and read the notification logs of Azure DevOps. No mailbox is needed. The logs are at `_apis/notification/diagnosticlogs/<source>/entries` with `startTime` and `endTime`. Source `a4804dcf-4bb6-4109-b61c-e59c2e8a9ff7` lists processed events, and a mention appears as `ms.vss-mentions.identity-mention-event`. Source `a96d6177-beef-477a-a2ee-2c31433214d0` lists deliveries, and `stats.EmailCounters` counts the emails sent.
 
+### Integration Test
+
+On Linux, install Docker and the `file` utility. Install Chromium after `npm ci`, then run the integration test. Docker pulls the pinned [Azure Double 0.1.0](https://github.com/Azure/double/releases/tag/v0.1.0) image from the GitHub Container Registry if it is not already cached.
+
+```sh
+npx playwright install --with-deps --only-shell chromium
+npm run test:integration
+```
+
+The test starts a read-only container with listeners on loopback, installs the genuine extension archive, and re-requests reviews in the browser. It prints Azure Double's startup output and the DevOps request log, then removes the container. It checks that Azure Double saves the reset votes, reviewer flags, and closed mention comment, and that the tab shows the requests after reloading. No real organization, credentials, or email delivery are involved. By default the test builds the archive once. Set `PACKAGE_ARCHIVE` to the path of an existing `.vsix` to test it without rebuilding; an empty value means unset.
+
 ## Pull Requests
 
 - Work on a topic branch named `<username>/<topic>`, and open a pull request against `master`. Only the Release workflow pushes to `master` directly.
@@ -53,4 +64,4 @@ To check notifications against a real organization, post the comment and read th
 
 ## Continuous Integration
 
-The Test, Lint, and Package workflows run on every pull request. Test runs on the oldest supported Node and the current one, and reports coverage to Coveralls. Its Benchmarks job runs the quick benchmarks once and posts the table to the job summary. It asserts no times. Package validates a fresh archive, an empty `PACKAGE_ARCHIVE`, and a retained archive, then uploads the archive. It simulates a release on the current Node only, because the Release workflow runs on that version and the simulation is the slowest step. The Release workflow runs only when the maintainer starts it, as [RELEASING](RELEASING.md) describes. Workflow, job, and step names use title case.
+The Test, Lint, Package, and Integration workflows run on every pull request. Test runs on the oldest supported Node and the current one, and reports coverage to Coveralls. Its Benchmarks job runs the quick benchmarks once and posts the table to the job summary. It asserts no times. Package validates a fresh archive, an empty `PACKAGE_ARCHIVE`, and a retained archive, then uploads the archive. It simulates a release on the current Node only, because the Release workflow runs on that version and the simulation is the slowest step. Integration runs the packaged reviewer test against the Azure Double container on the current Node. The Release workflow runs only when the maintainer starts it, as [RELEASING](RELEASING.md) describes. Workflow, job, and step names use title case.

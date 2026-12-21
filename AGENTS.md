@@ -10,6 +10,7 @@ Read [CONTRIBUTING](CONTRIBUTING.md) and [DESIGN](DESIGN.md) before changing any
 - `assets/demo.gif` is a screen recording of the extension in a real Azure DevOps organization, with the organization, project, and people replaced by test names. The manifest packages it, because the Marketplace listing shows it.
 - `npm run build` writes `dist/overview.md`, the Marketplace listing page, from README. Every image README shows below its badges must be an addressable file in `vss-extension.json`, or the listing shows a broken image. Record it again when the tab changes how it looks or behaves.
 - `test/*.test.js` are unit tests, one file per module, and `test/package/` checks the built `.vsix` archive.
+- `test/integration/` installs that archive in Azure Double and drives the Reviewers tab in Chromium.
 - `bench/` holds the benchmarks. `bench/fixtures.js` generates pull requests from a seed.
 - `npr.config.js` configures the release. `scripts/marketplace.js` publishes the release archive to the Marketplace. `test/release/` runs a whole release against a local Git remote, with GitHub and the Marketplace simulated.
 
@@ -27,7 +28,7 @@ Read [CONTRIBUTING](CONTRIBUTING.md) and [DESIGN](DESIGN.md) before changing any
 
 ## Validation
 
-Run `npm test`, `npm run lint`, and `npm run test:package` before every commit and push. Run `npm run test:release` as well when changing `npr.config.js`, `scripts/`, the manifest, or the release workflow. Run `npm run test:coverage` when changing `src/` or `scripts/`, keep coverage close to 100%, and report any gap with its reason. Do not exclude runtime code from coverage or weaken a test to make it pass.
+Run `npm test`, `npm run lint`, and `npm run test:package` before every commit and push. Run `npm run test:integration` when changing the integration test or the packaged reviewer workflow; see [CONTRIBUTING](CONTRIBUTING.md#integration-test) for setup. Run `npm run test:release` as well when changing `npr.config.js`, `scripts/`, the manifest, or the release workflow. Run `npm run test:coverage` when changing `src/` or `scripts/`, keep coverage close to 100%, and report any gap with its reason. Do not exclude runtime code from coverage or weaken a test to make it pass.
 
 ## Performance
 
