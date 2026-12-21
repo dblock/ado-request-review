@@ -2,6 +2,7 @@
 
 ## 0.1.2 (Next)
 
+- [#23](https://github.com/dblock/ado-request-review/pull/23): Added a browser integration test that runs the packaged extension against Azure Double - [@dblock](https://github.com/dblock).
 - Your contribution here.
 
 ## 0.1.1 (2026/12/16)
