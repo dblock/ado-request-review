@@ -95,7 +95,7 @@ suite("release simulation", { concurrency: true }, () => {
     const built = await prepare(workflow, options);
     const name = archiveName;
     assert.equal(built.state.artifacts[0].filename, name);
-    const prepared = await readFile(path.join(project.artifacts, name));
+    const prepared = await readFile(path.join(project.artifactDirectory, name));
     assert.deepEqual([...marketplace.versions.keys()], ["0.0.9"]);
 
     const result = await release(workflow, { ...options, env: { ...built.runtime.env, MARKETPLACE_TOKEN: "test-token" } });
@@ -110,7 +110,7 @@ suite("release simulation", { concurrency: true }, () => {
     assert.match(hosted.release.body, /Simulated a change/);
     assert.doesNotMatch(hosted.release.body, /Your contribution here/);
 
-    const files = await readArchive(path.join(project.artifacts, name));
+    const files = await readArchive(path.join(project.artifactDirectory, name));
     assert.ok(files.get("extension.vsixmanifest").toString("utf8").includes(` Version="${version}"`));
     assert.ok(files.has("dist/reviewers.js"));
 

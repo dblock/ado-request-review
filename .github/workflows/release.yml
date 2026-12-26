@@ -51,6 +51,6 @@ jobs:
           echo "::add-mask::$token"
           echo "MARKETPLACE_TOKEN=$token" >> "$GITHUB_ENV"
       - name: Release Extension
-        uses: dblock/npm-package-release@v0.6.0
+        uses: dblock/npm-package-release@v0.8.0
         with:
           version: ${{ inputs.version }}
