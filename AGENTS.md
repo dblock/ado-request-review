@@ -54,6 +54,7 @@ Keep `npm run bench` working when the tab changes. For a change made for speed, 
 - Publishing to the Visual Studio Marketplace, tags, releases, and credentials each need explicit authorization. See [RELEASING](RELEASING.md).
 - Only the Release workflow publishes, and only when the maintainer runs it. Never run it, publish a release version by hand, or move a tag.
 - The release pushes to `master` directly. This is the only exception to pull requests. The ruleset that allows it lets every writer push, so keep using pull requests for all other work.
+- `npm-package-release` is on the same version in `package.json` and in the Release workflow. Dependabot updates both in one pull request.
 - The release must stay safe to run again. It asks the Marketplace which versions exist before it uploads. Keep the Marketplace upload before the tag push.
 - Test release changes with `npm run test:release`, never against the real Marketplace or GitHub.
 - Never commit tokens. Never install or update the extension in an organization, or call a write API against a real pull request, without being asked.
