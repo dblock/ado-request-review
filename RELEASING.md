@@ -1,6 +1,6 @@
 # Releasing
 
-A release publishes the extension to the Visual Studio Marketplace, tags the commit, and creates a GitHub Release. The Release workflow does all of it with [npm-package-release](https://github.com/dblock/npm-package-release), configured in `npr.config.js`.
+A release publishes the extension to the Visual Studio Marketplace, tags the commit, and creates a GitHub Release. The Release workflow does all of it with [npm-package-release](https://github.com/dblock/npm-package-release), configured in `npr.config.js`. The workflow and the `npm-package-release` package in `package.json` must be on the same version, and Dependabot updates both in one pull request.
 
 Publishing to the Marketplace, creating tags or GitHub Releases, and creating or changing credentials each need explicit authorization from the maintainer. Nothing in this repository grants it.
 
